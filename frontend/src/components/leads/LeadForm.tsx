@@ -15,9 +15,9 @@ const EMPTY: CreateLeadFormData = {
 };
 
 const inputCls =
-  'w-full px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white ' +
-  'focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent ' +
-  'text-slate-800 placeholder:text-slate-400';
+  'w-full px-3.5 py-2.5 text-sm ring-1 ring-slate-900/[0.08] rounded-xl bg-white ' +
+  'focus:outline-none focus:ring-2 focus:ring-brand-500 ' +
+  'text-ink-900 placeholder:text-slate-400 transition-shadow';
 
 export default function LeadForm() {
   const [form, setForm] = useState<CreateLeadFormData>(EMPTY);
@@ -46,13 +46,13 @@ export default function LeadForm() {
     return (
       <div className="text-center py-12">
         <CheckCircle className="w-14 h-14 text-emerald-500 mx-auto mb-4" />
-        <h2 className="text-xl font-semibold text-slate-800 mb-2">Submission Received!</h2>
+        <h2 className="text-xl font-semibold text-ink-900 mb-2 tracking-tight">Submission Received!</h2>
         <p className="text-slate-500 text-sm mb-6">
           Our AI has qualified your request. We'll be in touch within 24 hours.
         </p>
         <button
           onClick={() => { setForm(EMPTY); setSubmitted(false); }}
-          className="px-5 py-2 bg-blue-600 text-white text-sm font-medium rounded-lg hover:bg-blue-700 transition-colors"
+          className="px-5 py-2.5 bg-brand-gradient text-white text-sm font-semibold rounded-xl shadow-glow hover:-translate-y-0.5 transition-transform"
         >
           Submit Another Lead
         </button>
@@ -115,7 +115,7 @@ export default function LeadForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full flex items-center justify-center gap-2 py-3 px-6 bg-blue-600 hover:bg-blue-700 disabled:bg-blue-400 text-white font-medium rounded-lg transition-colors"
+        className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-brand-gradient text-white font-semibold rounded-xl shadow-glow hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 transition-transform"
       >
         {loading && <Loader2 className="w-4 h-4 animate-spin" />}
         {loading ? 'Submitting & AI qualifying...' : 'Submit Lead'}

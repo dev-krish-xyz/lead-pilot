@@ -82,7 +82,7 @@ export default function LeadDetailPage() {
         <div className="flex items-start gap-4">
           {lead.leadScore != null && <ScoreRing score={lead.leadScore} size={60} />}
           <div>
-            <h1 className="text-2xl font-bold text-slate-900">{lead.name}</h1>
+            <h1 className="text-3xl font-bold text-ink-900 tracking-tight">{lead.name}</h1>
             <div className="flex items-center gap-2 mt-1.5 flex-wrap">
               <span className="text-slate-500 text-sm">{lead.company}</span>
               <span className="text-slate-300 text-sm">·</span>
@@ -99,7 +99,7 @@ export default function LeadDetailPage() {
             value={lead.status}
             onChange={(e) => handleStatusChange(e.target.value)}
             disabled={updating}
-            className="px-3 py-2 text-sm border border-slate-200 rounded-lg bg-white focus:outline-none focus:ring-2 focus:ring-blue-500 text-slate-700 disabled:opacity-60"
+            className="px-3 py-2 text-sm ring-1 ring-slate-900/[0.08] rounded-xl bg-white shadow-soft focus:outline-none focus:ring-2 focus:ring-brand-500 text-slate-700 disabled:opacity-60"
           >
             {STATUS_ORDER.map((s) => (
               <option key={s} value={s}>{STATUS_LABELS[s]}</option>
@@ -165,8 +165,8 @@ export default function LeadDetailPage() {
 
 function Panel({ title, children }: { title: string; children: React.ReactNode }) {
   return (
-    <div className="bg-white border border-slate-200 rounded-xl p-5">
-      <h2 className="text-sm font-semibold text-slate-700 mb-4">{title}</h2>
+    <div className="bg-white ring-1 ring-slate-900/[0.06] shadow-soft rounded-2xl p-6">
+      <h2 className="text-sm font-semibold text-ink-900 mb-4">{title}</h2>
       {children}
     </div>
   );
@@ -187,7 +187,7 @@ function InfoRow({
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-sm text-blue-600 hover:underline break-all"
+            className="text-sm text-brand-600 hover:underline break-all"
           >
             {value}
           </a>

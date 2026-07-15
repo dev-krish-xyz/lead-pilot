@@ -7,11 +7,11 @@ export default function LeadCard({ lead }: { lead: Lead }) {
   return (
     <Link
       to={`/app/leads/${lead.id}`}
-      className="block bg-white border border-slate-200 rounded-lg p-3.5 hover:border-blue-300 hover:shadow-sm transition-all"
+      className="block bg-white ring-1 ring-slate-900/[0.06] shadow-soft rounded-xl p-3.5 hover:ring-brand-300 hover:shadow-card hover:-translate-y-0.5 transition-all"
     >
       <div className="flex items-start justify-between gap-2 mb-2.5">
         <div className="min-w-0">
-          <div className="text-sm font-semibold text-slate-800 truncate">{lead.name}</div>
+          <div className="text-sm font-semibold text-ink-900 truncate">{lead.name}</div>
           <div className="flex items-center gap-1 text-xs text-slate-500 mt-0.5">
             <Building2 className="w-3 h-3 flex-shrink-0" />
             <span className="truncate">{lead.company}</span>

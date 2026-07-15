@@ -8,7 +8,7 @@ import clsx from 'clsx';
 
 const COLUMN_CLS: Record<LeadStatus, { border: string; bg: string; count: string }> = {
   NEW:           { border: 'border-slate-300',   bg: 'bg-slate-50',    count: 'bg-slate-200    text-slate-700'  },
-  QUALIFIED:     { border: 'border-blue-300',    bg: 'bg-blue-50',     count: 'bg-blue-200    text-blue-800'   },
+  QUALIFIED:     { border: 'border-brand-300',   bg: 'bg-brand-50',    count: 'bg-brand-200   text-brand-700'  },
   CONTACTED:     { border: 'border-violet-300',  bg: 'bg-violet-50',   count: 'bg-violet-200  text-violet-800' },
   PROPOSAL_SENT: { border: 'border-amber-300',   bg: 'bg-amber-50',    count: 'bg-amber-200   text-amber-800'  },
   WON:           { border: 'border-emerald-300', bg: 'bg-emerald-50',  count: 'bg-emerald-200 text-emerald-800'},
@@ -27,7 +27,7 @@ export default function PipelinePage() {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Pipeline</h1>
+        <h1 className="text-3xl font-bold text-ink-900 tracking-tight">Pipeline</h1>
         <p className="text-slate-500 text-sm mt-1">Drag leads between stages in the detail view</p>
       </div>
 
@@ -47,7 +47,7 @@ export default function PipelinePage() {
 
             return (
               <div key={status} className="flex-shrink-0 w-64">
-                <div className={clsx('rounded-xl border-2 p-3 h-full', border, bg)}>
+                <div className={clsx('rounded-2xl border p-3 h-full', border, bg)}>
                   {/* Column header */}
                   <div className="flex items-center justify-between mb-3">
                     <span className="text-xs font-semibold text-slate-700">

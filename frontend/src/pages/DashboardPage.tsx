@@ -17,7 +17,7 @@ export default function DashboardPage() {
   return (
     <div className="space-y-6">
       <div>
-        <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
+        <h1 className="text-3xl font-bold text-ink-900 tracking-tight">Dashboard</h1>
         <p className="text-slate-500 text-sm mt-1">AI-powered lead qualification overview</p>
       </div>
 
@@ -59,17 +59,17 @@ export default function DashboardPage() {
 
       {/* Pipeline Breakdown */}
       {stats && Object.keys(stats.byStatus).length > 0 && (
-        <div className="bg-white border border-slate-200 rounded-xl p-5">
-          <h2 className="text-sm font-semibold text-slate-700 mb-4">Pipeline Breakdown</h2>
+        <div className="bg-white ring-1 ring-slate-900/[0.06] shadow-soft rounded-2xl p-5">
+          <h2 className="text-sm font-semibold text-ink-900 mb-4">Pipeline Breakdown</h2>
           <div className="flex gap-2 flex-wrap">
             {Object.entries(stats.byStatus).map(([s, count]) => (
               <Link
                 key={s}
                 to={`/app/pipeline`}
-                className="flex items-center gap-2 px-3 py-2 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors"
+                className="flex items-center gap-2 px-3 py-2 bg-slate-50 hover:bg-slate-100 ring-1 ring-slate-900/[0.04] rounded-xl transition-colors"
               >
                 <Badge type="status" value={s} />
-                <span className="text-sm font-bold text-slate-800">{count}</span>
+                <span className="text-sm font-bold text-ink-900 tabular-nums">{count}</span>
               </Link>
             ))}
           </div>
@@ -77,10 +77,10 @@ export default function DashboardPage() {
       )}
 
       {/* Recent Leads */}
-      <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
-        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-          <h2 className="text-sm font-semibold text-slate-700">Recent Leads</h2>
-          <Link to="/app/leads" className="text-xs text-blue-600 hover:text-blue-700 font-medium">
+      <div className="bg-white ring-1 ring-slate-900/[0.06] shadow-soft rounded-2xl overflow-hidden">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-slate-900/[0.06]">
+          <h2 className="text-sm font-semibold text-ink-900">Recent Leads</h2>
+          <Link to="/app/leads" className="text-xs text-brand-600 hover:text-brand-700 font-semibold">
             View all →
           </Link>
         </div>
@@ -97,7 +97,7 @@ export default function DashboardPage() {
                 href="/submit"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 bg-blue-600 text-white text-sm rounded-lg hover:bg-blue-700 transition-colors"
+                className="px-4 py-2 bg-brand-gradient text-white text-sm font-medium rounded-xl shadow-glow hover:-translate-y-0.5 transition-transform"
               >
                 Open Lead Form
               </a>
@@ -112,7 +112,7 @@ export default function DashboardPage() {
                 className="flex items-center gap-4 px-5 py-3.5 hover:bg-slate-50 transition-colors"
               >
                 <div className="flex-1 min-w-0">
-                  <div className="text-sm font-medium text-slate-800 truncate">{lead.name}</div>
+                  <div className="text-sm font-medium text-ink-900 truncate">{lead.name}</div>
                   <div className="text-xs text-slate-400 truncate">
                     {lead.company} · {lead.serviceInterest}
                   </div>

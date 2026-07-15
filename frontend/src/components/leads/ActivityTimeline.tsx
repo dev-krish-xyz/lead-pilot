@@ -12,7 +12,7 @@ const ICON: Record<ActivityType, React.ElementType> = {
 };
 
 const COLOR: Record<ActivityType, string> = {
-  LEAD_CREATED:   'bg-blue-100    text-blue-600',
+  LEAD_CREATED:   'bg-brand-100   text-brand-600',
   AI_QUALIFIED:   'bg-violet-100  text-violet-600',
   STATUS_UPDATED: 'bg-amber-100   text-amber-600',
   EMAIL_DRAFTED:  'bg-emerald-100 text-emerald-600',

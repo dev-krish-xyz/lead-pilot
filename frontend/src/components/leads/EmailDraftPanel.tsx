@@ -34,7 +34,8 @@ export default function EmailDraftPanel({ draft }: { draft?: string | null }) {
           }
         </button>
       </div>
-      <div className="bg-slate-50 border border-slate-200 rounded-lg p-4 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap font-sans">
+      <div className="relative bg-gradient-to-b from-slate-50 to-white ring-1 ring-slate-900/[0.06] rounded-xl p-4 text-sm text-slate-700 leading-relaxed whitespace-pre-wrap font-sans overflow-hidden">
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/50 to-transparent" />
         {draft}
       </div>
     </div>
