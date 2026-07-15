@@ -54,19 +54,24 @@ export default function Features() {
         </div>
 
         {/* Grid */}
-        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-900/[0.07] rounded-3xl overflow-hidden ring-1 ring-slate-900/[0.07]">
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {FEATURES.map(({ icon: Icon, title, body }) => (
             <div
               key={title}
-              className="group relative bg-white p-8 transition-colors hover:bg-slate-50/70"
+              className="group relative rounded-2xl bg-white ring-1 ring-slate-900/[0.06] shadow-soft p-7 overflow-hidden transition-all hover:-translate-y-1 hover:shadow-card"
             >
-              {/* hover accent line */}
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-              <div className="w-11 h-11 rounded-xl bg-ink-900 flex items-center justify-center shadow-sm transition-all group-hover:scale-105 group-hover:bg-brand-600">
-                <Icon className="w-5 h-5 text-white" />
+              {/* soft gradient glow, revealed on hover */}
+              <div className="absolute -top-20 -right-20 w-40 h-40 rounded-full bg-[radial-gradient(circle,rgba(129,140,248,0.28),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              {/* top hairline accent */}
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+
+              <div className="relative">
+                <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-brand-500 via-brand-600 to-violet-600 flex items-center justify-center shadow-lg shadow-brand-600/25 transition-transform group-hover:scale-105 group-hover:-rotate-3">
+                  <Icon className="w-5 h-5 text-white" />
+                </div>
+                <h3 className="mt-5 text-base font-semibold text-ink-900 tracking-tight">{title}</h3>
+                <p className="mt-2 text-sm text-slate-500 leading-relaxed">{body}</p>
               </div>
-              <h3 className="mt-5 text-base font-semibold text-ink-900 tracking-tight">{title}</h3>
-              <p className="mt-2 text-sm text-slate-500 leading-relaxed">{body}</p>
             </div>
           ))}
         </div>
