@@ -4,7 +4,7 @@ generator client {
 
 datasource db {
   provider = "postgresql"
-  // url configured via PrismaClient adapter (Prisma 7) — see src/lib/prisma.ts
+  url      = env("DATABASE_URL")
 }
 
 // ── Lead Model ────────────────────────────────────────────────────────────────
