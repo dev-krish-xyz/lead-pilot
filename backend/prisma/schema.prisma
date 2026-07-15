@@ -1,0 +1,71 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ── Lead Model ────────────────────────────────────────────────────────────────
+model Lead {
+  id              String     @id @default(cuid())
+  name            String
+  email           String     @unique
+  company         String
+  website         String?
+  budget          String
+  country         String
+  serviceInterest String
+  message         String     @db.Text
+  status          LeadStatus @default(NEW)
+
+  // AI Qualification results (populated by Phase 2 workflow)
+  leadScore          Int?
+  industry           String?
+  companySize        String?
+  budgetCategory     String?
+  urgency            String?
+  painPoints         String[]
+  recommendedService String?
+  aiSummary          String?    @db.Text
+  emailDraft         String?    @db.Text
+
+  createdAt DateTime   @default(now())
+  updatedAt DateTime   @updatedAt
+
+  activities Activity[]
+
+  @@map("leads")
+}
+
+enum LeadStatus {
+  NEW
+  QUALIFIED
+  CONTACTED
+  PROPOSAL_SENT
+  WON
+  LOST
+}
+
+// ── Activity Timeline Model ───────────────────────────────────────────────────
+model Activity {
+  id       String       @id @default(cuid())
+  leadId   String
+  lead     Lead         @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type     ActivityType
+  message  String
+  metadata Json?
+
+  createdAt DateTime @default(now())
+
+  @@map("activities")
+}
+
+enum ActivityType {
+  LEAD_CREATED
+  AI_QUALIFIED
+  STATUS_UPDATED
+  EMAIL_DRAFTED
+  SLACK_NOTIFIED
+}
