@@ -6,7 +6,7 @@ import { Building2, DollarSign } from 'lucide-react';
 export default function LeadCard({ lead }: { lead: Lead }) {
   return (
     <Link
-      to={`/leads/${lead.id}`}
+      to={`/app/leads/${lead.id}`}
       className="block bg-white border border-slate-200 rounded-lg p-3.5 hover:border-blue-300 hover:shadow-sm transition-all"
     >
       <div className="flex items-start justify-between gap-2 mb-2.5">

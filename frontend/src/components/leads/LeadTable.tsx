@@ -149,7 +149,7 @@ function LeadRow({ lead }: { lead: Lead }) {
       </td>
       <td className="px-4 py-3">
         <Link
-          to={`/leads/${lead.id}`}
+          to={`/app/leads/${lead.id}`}
           className="p-1.5 text-slate-300 group-hover:text-blue-500 hover:bg-blue-50 rounded transition-colors inline-flex"
         >
           <ExternalLink className="w-4 h-4" />

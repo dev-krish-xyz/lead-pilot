@@ -65,7 +65,7 @@ export default function DashboardPage() {
             {Object.entries(stats.byStatus).map(([s, count]) => (
               <Link
                 key={s}
-                to={`/pipeline`}
+                to={`/app/pipeline`}
                 className="flex items-center gap-2 px-3 py-2 bg-slate-50 hover:bg-slate-100 rounded-lg transition-colors"
               >
                 <Badge type="status" value={s} />
@@ -80,7 +80,7 @@ export default function DashboardPage() {
       <div className="bg-white border border-slate-200 rounded-xl overflow-hidden">
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-100">
           <h2 className="text-sm font-semibold text-slate-700">Recent Leads</h2>
-          <Link to="/leads" className="text-xs text-blue-600 hover:text-blue-700 font-medium">
+          <Link to="/app/leads" className="text-xs text-blue-600 hover:text-blue-700 font-medium">
             View all →
           </Link>
         </div>
@@ -108,7 +108,7 @@ export default function DashboardPage() {
             {recent.data.map((lead) => (
               <Link
                 key={lead.id}
-                to={`/leads/${lead.id}`}
+                to={`/app/leads/${lead.id}`}
                 className="flex items-center gap-4 px-5 py-3.5 hover:bg-slate-50 transition-colors"
               >
                 <div className="flex-1 min-w-0">

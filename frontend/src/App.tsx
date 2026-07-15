@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
 import Layout from './components/layout/Layout';
+import LandingPage from './pages/LandingPage';
 import DashboardPage from './pages/DashboardPage';
 import LeadsPage from './pages/LeadsPage';
 import LeadDetailPage from './pages/LeadDetailPage';
@@ -18,12 +19,13 @@ export default function App() {
         }}
       />
       <Routes>
-        {/* Public lead capture form — no sidebar */}
+        {/* Public marketing site */}
+        <Route path="/" element={<LandingPage />} />
         <Route path="/submit" element={<SubmitLeadPage />} />
 
-        {/* Protected dashboard routes — with sidebar layout */}
-        <Route path="/" element={<Layout />}>
-          <Route index element={<Navigate to="/dashboard" replace />} />
+        {/* Internal dashboard app — with sidebar layout */}
+        <Route path="/app" element={<Layout />}>
+          <Route index element={<Navigate to="/app/dashboard" replace />} />
           <Route path="dashboard" element={<DashboardPage />} />
           <Route path="leads" element={<LeadsPage />} />
           <Route path="leads/:id" element={<LeadDetailPage />} />

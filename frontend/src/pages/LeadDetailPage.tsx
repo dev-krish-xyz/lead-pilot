@@ -45,7 +45,7 @@ export default function LeadDetailPage() {
     try {
       await leadsApi.delete(lead.id);
       toast.success('Lead deleted');
-      navigate('/leads');
+      navigate('/app/leads');
     } catch (err) {
       toast.error((err as Error).message);
       setDeleting(false);

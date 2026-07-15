@@ -1,18 +1,18 @@
-import { NavLink } from 'react-router-dom';
+import { NavLink, Link } from 'react-router-dom';
 import { LayoutDashboard, Users, Kanban, PlusCircle, Zap } from 'lucide-react';
 import clsx from 'clsx';
 
 const NAV = [
-  { to: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { to: '/leads',     icon: Users,           label: 'Leads'     },
-  { to: '/pipeline',  icon: Kanban,          label: 'Pipeline'  },
+  { to: '/app/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+  { to: '/app/leads',     icon: Users,           label: 'Leads'     },
+  { to: '/app/pipeline',  icon: Kanban,          label: 'Pipeline'  },
 ];
 
 export default function Sidebar() {
   return (
     <aside className="w-60 bg-slate-900 flex flex-col h-full flex-shrink-0">
-      {/* Logo */}
-      <div className="px-5 py-5 border-b border-slate-800">
+      {/* Logo → back to marketing site */}
+      <Link to="/" className="px-5 py-5 border-b border-slate-800 block hover:bg-slate-800/40 transition-colors">
         <div className="flex items-center gap-3">
           <div className="w-8 h-8 rounded-lg bg-blue-500 flex items-center justify-center flex-shrink-0">
             <Zap className="w-4 h-4 text-white" />
@@ -22,7 +22,7 @@ export default function Sidebar() {
             <div className="text-slate-400 text-xs leading-tight">AI Qualification</div>
           </div>
         </div>
-      </div>
+      </Link>
 
       {/* Nav */}
       <nav className="flex-1 p-3 space-y-0.5">
