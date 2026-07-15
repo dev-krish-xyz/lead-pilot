@@ -8,17 +8,19 @@ import Badge from '../ui/Badge';
 
 export default function Hero() {
   return (
-    <section className="relative overflow-hidden pt-36 pb-28 sm:pt-44 sm:pb-36">
-      {/* ── Aurora background ─────────────────────────────────────────────── */}
-      <div className="absolute inset-0 -z-10 overflow-hidden">
-        <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[1200px] h-[760px] bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.20),transparent_60%)] animate-aurora" />
-        <div className="absolute top-20 -left-52 w-[560px] h-[560px] bg-[radial-gradient(circle,rgba(59,130,246,0.16),transparent_65%)] animate-aurora-slow" />
-        <div className="absolute -top-10 -right-44 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(217,70,239,0.14),transparent_65%)] animate-aurora" />
-        {/* fade to white at bottom */}
-        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-white" />
+    <section className="relative isolate overflow-hidden pt-36 pb-28 sm:pt-44 sm:pb-36">
+      {/* ── Mesh bloom background (muted mesh + film grain, OpenAI-style) ──── */}
+      <div className="absolute inset-0 z-0 overflow-hidden">
+        {/* Soft organic mesh, drifting almost imperceptibly */}
+        <div className="hero-bloom animate-aurora-slow absolute inset-x-0 -top-[10%] h-[125%] blur-[40px]" />
+        {/* Film grain overlay — kills banding, adds premium texture */}
+        <div className="bg-noise absolute inset-0 opacity-[0.22] mix-blend-soft-light" />
+        {/* Faint top highlight + bottom fade to white */}
+        <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/60 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-white" />
       </div>
 
-      <div className="max-w-content mx-auto px-6">
+      <div className="relative z-10 max-w-content mx-auto px-6">
         {/* Eyebrow */}
         <div className="flex justify-center">
           <div className="gradient-border animate-fade-up inline-flex items-center gap-2 pl-1.5 pr-4 py-1.5 rounded-full bg-white/70 backdrop-blur-md shadow-soft">
@@ -156,8 +158,8 @@ function FloatCard({ children }: { children: React.ReactNode }) {
 function ProductMock() {
   return (
     <div className="relative">
-      {/* Soft colored halo behind card */}
-      <div className="absolute -inset-x-16 -top-10 h-48 bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.20),transparent_70%)] blur-2xl" />
+      {/* Soft muted halo behind card */}
+      <div className="absolute -inset-x-16 -top-12 h-52 bg-[radial-gradient(ellipse_at_center,rgba(165,180,252,0.30),rgba(196,181,253,0.14)_45%,transparent_72%)] blur-2xl" />
 
       <div className="relative rounded-3xl bg-white/90 backdrop-blur ring-1 ring-slate-900/[0.07] shadow-float overflow-hidden">
         {/* gradient top hairline */}
