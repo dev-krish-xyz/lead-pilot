@@ -43,6 +43,7 @@ services:
     volumes:
       - ./backend/src:/app/src
       - ./backend/prisma:/app/prisma
+      - ./backend/prisma.config.ts:/app/prisma.config.ts
     command: sh -c "npx prisma generate && npx prisma db push && npm run dev"
 
   # ── Frontend ─────────────────────────────────────────────────────────────────

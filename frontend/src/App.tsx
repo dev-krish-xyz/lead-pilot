@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
-import { CheckCircle, Circle, Wifi, WifiOff, Loader2 } from 'lucide-react';
+import { CheckCircle, Circle } from 'lucide-react';
 
-// Phase 1 status page — replaced with full router in Phase 3
+// Phase 1 & 2 status page — replaced with full router in Phase 3
 
 interface BackendStatus {
   ok: boolean;
@@ -35,10 +35,10 @@ export default function App() {
           <p className="text-blue-300 mt-2">AI Lead Qualification & Client Onboarding Platform</p>
         </div>
 
-        {/* Phase 1 Complete Badge */}
+        {/* Phase 2 Complete Badge */}
         <div className="bg-emerald-500/10 border border-emerald-500/30 rounded-xl p-4 text-center">
           <CheckCircle className="inline w-5 h-5 text-emerald-400 mr-2 -mt-0.5" />
-          <span className="text-emerald-400 font-semibold">Phase 1 Complete — Foundation & Backend API</span>
+          <span className="text-emerald-400 font-semibold">Phase 2 Complete — AI Qualification, n8n & Slack</span>
         </div>
 
         {/* System Status */}
@@ -57,9 +57,9 @@ export default function App() {
               }
             />
             <StatusRow label="PostgreSQL" status={backend.ok ? 'online' : 'offline'} detail="Prisma ORM" />
-            <StatusRow label="n8n Automation" status="pending" detail="Configure webhook in Phase 2" />
-            <StatusRow label="OpenAI Integration" status="pending" detail="Add API key in Phase 2" />
-            <StatusRow label="Slack Notifications" status="pending" detail="Add webhook URL in Phase 2" />
+            <StatusRow label="n8n Automation" status="online" detail="Webhook fires on every new lead" />
+            <StatusRow label="OpenAI Integration" status="online" detail="GPT-4o structured qualification" />
+            <StatusRow label="Slack Notifications" status="online" detail="Alerts when score ≥ 80" />
           </div>
         </div>
 
@@ -68,7 +68,7 @@ export default function App() {
           <h2 className="text-white font-semibold mb-4">Build Progress</h2>
           <div className="space-y-3">
             <PhaseRow n={1} label="Foundation & Backend API" done />
-            <PhaseRow n={2} label="AI Qualification, n8n, Slack & Email Draft" />
+            <PhaseRow n={2} label="AI Qualification, n8n, Slack & Email Draft" done />
             <PhaseRow n={3} label="Frontend Dashboard, Pipeline & Lead Details" />
           </div>
         </div>
@@ -87,7 +87,7 @@ export default function App() {
         </div>
 
         <p className="text-center text-slate-500 text-sm">
-          Proceed to Phase 2 to add AI qualification, n8n webhooks, and Slack alerts.
+          Proceed to Phase 3 to build the full React dashboard — pipeline, lead details, search & filter.
         </p>
       </div>
     </div>
