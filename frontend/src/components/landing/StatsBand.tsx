@@ -17,10 +17,10 @@ export default function StatsBand() {
 
       <div className="relative max-w-content mx-auto px-6">
         <div className="max-w-2xl">
-          <h2 className="text-display-sm sm:text-[2.75rem] leading-[1.06] tracking-tighter font-semibold">
+          <h2 className="text-display-sm sm:text-[2.75rem] leading-[1.06] tracking-tighter font-bold">
             Built for speed,
             <br />
-            priced for everyone.
+            priced for <span className="font-editorial font-normal bg-gradient-to-r from-brand-300 to-violet-300 bg-clip-text text-transparent">everyone.</span>
           </h2>
           <p className="mt-5 text-slate-400 text-lg leading-relaxed tracking-[-0.01em]">
             Running on a free, OpenAI-compatible LLM — you get enterprise-grade

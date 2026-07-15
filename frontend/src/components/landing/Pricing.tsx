@@ -56,8 +56,8 @@ export default function Pricing() {
       <div className="max-w-content mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto">
           <p className="text-sm font-semibold text-brand-600 tracking-wide">Pricing</p>
-          <h2 className="mt-4 text-display-sm sm:text-display font-semibold text-ink-900">
-            Simple, honest pricing.
+          <h2 className="mt-4 text-display-sm sm:text-display font-bold text-ink-900">
+            Simple, <span className="font-editorial font-normal text-gradient">honest</span> pricing.
           </h2>
           <p className="mt-6 text-lg text-slate-500 tracking-[-0.01em]">
             Start free. Upgrade when your pipeline does.

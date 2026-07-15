@@ -14,10 +14,10 @@ export default function FinalCTA() {
           </div>
 
           <div className="relative">
-            <h2 className="text-display-sm sm:text-display font-semibold text-white">
+            <h2 className="text-display-sm sm:text-display font-bold text-white">
               Stop guessing which
               <br />
-              leads deserve your time.
+              leads deserve your <span className="font-editorial font-normal bg-gradient-to-r from-brand-300 via-violet-300 to-fuchsia-300 bg-clip-text text-transparent">time.</span>
             </h2>
             <p className="mt-6 text-lg text-slate-400 max-w-xl mx-auto tracking-[-0.01em]">
               Set up in minutes. Qualify your first lead today — free, no card required.
@@ -25,7 +25,7 @@ export default function FinalCTA() {
             <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Link
                 to="/submit"
-                className="group inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-ink-900 bg-white rounded-2xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all"
+                className="group inline-flex items-center gap-2 px-7 py-3.5 text-sm font-semibold text-white rounded-2xl bg-brand-gradient animate-shimmer shadow-glow hover:-translate-y-0.5 transition-transform"
               >
                 Get started free
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />

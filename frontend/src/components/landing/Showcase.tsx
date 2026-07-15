@@ -11,8 +11,8 @@ export default function Showcase() {
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
           <div>
             <p className="text-sm font-semibold text-brand-600 tracking-wide">AI Qualification</p>
-            <h2 className="mt-4 text-display-sm sm:text-[2.75rem] leading-[1.08] tracking-tighter font-semibold text-ink-900">
-              Know exactly who to call first.
+            <h2 className="mt-4 text-display-sm sm:text-[2.75rem] leading-[1.08] tracking-tighter font-bold text-ink-900">
+              Know exactly who to call <span className="font-editorial font-normal text-gradient">first.</span>
             </h2>
             <p className="mt-6 text-lg text-slate-500 leading-relaxed tracking-[-0.01em]">
               LeadPilot reads each submission and returns a structured assessment in seconds —
@@ -88,8 +88,8 @@ export default function Showcase() {
 
           <div className="lg:order-2 order-1">
             <p className="text-sm font-semibold text-brand-600 tracking-wide">Pipeline &amp; Automation</p>
-            <h2 className="mt-4 text-display-sm sm:text-[2.75rem] leading-[1.08] tracking-tighter font-semibold text-ink-900">
-              Every stage, automated and visible.
+            <h2 className="mt-4 text-display-sm sm:text-[2.75rem] leading-[1.08] tracking-tighter font-bold text-ink-900">
+              Every stage, automated and <span className="font-editorial font-normal text-gradient">visible.</span>
             </h2>
             <p className="mt-6 text-lg text-slate-500 leading-relaxed tracking-[-0.01em]">
               New leads land as Qualified automatically. Move them through the pipeline

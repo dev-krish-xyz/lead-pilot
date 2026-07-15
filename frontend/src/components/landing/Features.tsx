@@ -42,10 +42,10 @@ export default function Features() {
         {/* Section header */}
         <div className="max-w-2xl">
           <p className="text-sm font-semibold text-brand-600 tracking-wide">Everything in one place</p>
-          <h2 className="mt-4 text-display-sm sm:text-display font-semibold text-ink-900">
+          <h2 className="mt-4 text-display-sm sm:text-display font-bold text-ink-900">
             The full lead lifecycle,
             <br />
-            automated end to end.
+            automated <span className="font-editorial font-normal text-gradient">end&nbsp;to&nbsp;end.</span>
           </h2>
           <p className="mt-6 text-lg text-slate-500 leading-relaxed tracking-[-0.01em]">
             From the moment a form is submitted to the follow-up email in your outbox —
