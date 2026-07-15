@@ -30,8 +30,8 @@ export const createLead = async (data: CreateLeadDto) => {
   triggerN8nWebhook(lead).catch(console.error);
 
   // 3. Run AI qualification (skipped if OPENAI_API_KEY not set)
-  if (!process.env.OPENAI_API_KEY) {
-    console.warn('[AI] OPENAI_API_KEY not set — skipping qualification');
+  if (!process.env.GROQ_API_KEY) {
+    console.warn('[AI] GROQ_API_KEY not set — skipping qualification');
     return lead;
   }
 
