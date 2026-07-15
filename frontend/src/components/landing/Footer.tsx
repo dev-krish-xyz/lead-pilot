@@ -41,16 +41,16 @@ const COLUMNS = [
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-100 bg-white">
-      <div className="max-w-6xl mx-auto px-6 py-16">
+    <footer className="border-t border-slate-900/[0.06] bg-white">
+      <div className="max-w-content mx-auto px-6 py-16">
         <div className="grid grid-cols-2 lg:grid-cols-6 gap-8">
           {/* Brand */}
           <div className="col-span-2">
             <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-slate-900 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-ink-900 flex items-center justify-center">
                 <Zap className="w-4 h-4 text-white" />
               </div>
-              <span className="font-semibold text-slate-900 tracking-tight">LeadPilot</span>
+              <span className="font-semibold text-ink-900 tracking-tight">LeadPilot</span>
             </div>
             <p className="mt-4 text-sm text-slate-500 max-w-xs leading-relaxed">
               AI lead qualification & client onboarding, from first form fill to closed deal.
@@ -67,13 +67,13 @@ export default function Footer() {
                 {col.links.map((l) =>
                   l.href.startsWith('/') ? (
                     <li key={l.label}>
-                      <Link to={l.href} className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
+                      <Link to={l.href} className="text-sm text-slate-500 hover:text-brand-600 transition-colors">
                         {l.label}
                       </Link>
                     </li>
                   ) : (
                     <li key={l.label}>
-                      <a href={l.href} className="text-sm text-slate-600 hover:text-slate-900 transition-colors">
+                      <a href={l.href} className="text-sm text-slate-500 hover:text-brand-600 transition-colors">
                         {l.label}
                       </a>
                     </li>
@@ -84,7 +84,7 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-14 pt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mt-14 pt-8 border-t border-slate-900/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-slate-400">
             © {new Date().getFullYear()} LeadPilot. All rights reserved.
           </p>

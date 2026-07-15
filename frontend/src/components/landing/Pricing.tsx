@@ -52,14 +52,14 @@ const TIERS = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="py-24 sm:py-32">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="pricing" className="py-24 sm:py-32 scroll-mt-20">
+      <div className="max-w-content mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-sm font-medium text-blue-600">Pricing</p>
-          <h2 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900 leading-tight">
+          <p className="text-sm font-semibold text-brand-600 tracking-wide">Pricing</p>
+          <h2 className="mt-4 text-display-sm sm:text-display font-semibold text-ink-900">
             Simple, honest pricing.
           </h2>
-          <p className="mt-5 text-lg text-slate-500">
+          <p className="mt-6 text-lg text-slate-500 tracking-[-0.01em]">
             Start free. Upgrade when your pipeline does.
           </p>
         </div>
@@ -71,56 +71,59 @@ export default function Pricing() {
               className={clsx(
                 'rounded-3xl p-8 transition-all',
                 t.highlighted
-                  ? 'bg-slate-900 text-white ring-1 ring-slate-900 shadow-2xl shadow-slate-900/20 lg:-mt-4 lg:mb-4'
-                  : 'bg-white ring-1 ring-slate-200'
+                  ? 'bg-ink-900 text-white shadow-float lg:-mt-4 lg:mb-4 relative overflow-hidden'
+                  : 'bg-white ring-1 ring-slate-900/[0.08] shadow-soft hover:shadow-card'
               )}
             >
               {t.highlighted && (
-                <span className="inline-block mb-4 px-3 py-1 rounded-full bg-blue-500 text-white text-xs font-medium">
-                  Most popular
-                </span>
+                <div className="absolute -top-16 -right-16 w-48 h-48 bg-brand-600/25 blur-3xl rounded-full pointer-events-none" />
               )}
-              <h3 className={clsx('text-lg font-semibold', t.highlighted ? 'text-white' : 'text-slate-900')}>
-                {t.name}
-              </h3>
-              <p className={clsx('mt-1 text-sm', t.highlighted ? 'text-slate-400' : 'text-slate-500')}>
-                {t.tagline}
-              </p>
-
-              <div className="mt-6 flex items-baseline gap-1">
-                <span className="text-4xl font-semibold tracking-tight">{t.price}</span>
-                <span className={clsx('text-sm', t.highlighted ? 'text-slate-400' : 'text-slate-400')}>
-                  {t.period}
-                </span>
-              </div>
-
-              <Link
-                to="/submit"
-                className={clsx(
-                  'mt-6 block text-center px-5 py-2.5 rounded-full text-sm font-medium transition-all',
-                  t.highlighted
-                    ? 'bg-white text-slate-900 hover:bg-slate-100'
-                    : 'bg-slate-900 text-white hover:bg-slate-800'
+              <div className="relative">
+                {t.highlighted && (
+                  <span className="inline-flex items-center mb-4 px-3 py-1 rounded-full bg-brand-gradient text-white text-xs font-semibold shadow-sm">
+                    Most popular
+                  </span>
                 )}
-              >
-                {t.cta}
-              </Link>
+                <h3 className={clsx('text-lg font-semibold tracking-tight', t.highlighted ? 'text-white' : 'text-ink-900')}>
+                  {t.name}
+                </h3>
+                <p className={clsx('mt-1.5 text-sm', t.highlighted ? 'text-slate-400' : 'text-slate-500')}>
+                  {t.tagline}
+                </p>
 
-              <ul className="mt-8 space-y-3">
-                {t.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2.5">
-                    <Check
-                      className={clsx(
-                        'w-4 h-4 mt-0.5 flex-shrink-0',
-                        t.highlighted ? 'text-blue-400' : 'text-emerald-500'
-                      )}
-                    />
-                    <span className={clsx('text-sm', t.highlighted ? 'text-slate-300' : 'text-slate-600')}>
-                      {f}
-                    </span>
-                  </li>
-                ))}
-              </ul>
+                <div className="mt-6 flex items-baseline gap-1">
+                  <span className="text-5xl font-semibold tracking-tighter">{t.price}</span>
+                  <span className="text-sm text-slate-400">{t.period}</span>
+                </div>
+
+                <Link
+                  to="/submit"
+                  className={clsx(
+                    'mt-7 block text-center px-5 py-3 rounded-xl text-sm font-semibold transition-all',
+                    t.highlighted
+                      ? 'bg-white text-ink-900 hover:bg-slate-100'
+                      : 'bg-ink-900 text-white hover:bg-ink-800'
+                  )}
+                >
+                  {t.cta}
+                </Link>
+
+                <ul className="mt-8 space-y-3.5">
+                  {t.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2.5">
+                      <Check
+                        className={clsx(
+                          'w-4 h-4 mt-0.5 flex-shrink-0',
+                          t.highlighted ? 'text-brand-400' : 'text-emerald-500'
+                        )}
+                      />
+                      <span className={clsx('text-sm', t.highlighted ? 'text-slate-300' : 'text-slate-600')}>
+                        {f}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
           ))}
         </div>

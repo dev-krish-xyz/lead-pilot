@@ -19,25 +19,25 @@ const STEPS = [
 export default function HowItWorks() {
   return (
     <section className="py-24 sm:py-32">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-content mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto">
-          <p className="text-sm font-medium text-blue-600">How it works</p>
-          <h2 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900 leading-tight">
+          <p className="text-sm font-semibold text-brand-600 tracking-wide">How it works</p>
+          <h2 className="mt-4 text-display-sm sm:text-display font-semibold text-ink-900">
             Three steps. Zero busywork.
           </h2>
         </div>
 
-        <div className="mt-16 grid md:grid-cols-3 gap-8 relative">
+        <div className="mt-20 grid md:grid-cols-3 gap-x-8 gap-y-14 relative">
           {/* connector line */}
-          <div className="hidden md:block absolute top-8 left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-slate-200 to-transparent" />
+          <div className="hidden md:block absolute top-8 left-[16%] right-[16%] h-px bg-gradient-to-r from-transparent via-slate-300/70 to-transparent" />
 
           {STEPS.map((s) => (
             <div key={s.n} className="relative text-center">
-              <div className="mx-auto w-16 h-16 rounded-2xl bg-white ring-1 ring-slate-200 shadow-sm flex items-center justify-center text-lg font-semibold text-slate-900">
-                {s.n}
+              <div className="mx-auto w-16 h-16 rounded-2xl bg-white ring-1 ring-slate-900/[0.08] shadow-soft flex items-center justify-center text-lg font-semibold text-ink-900 relative">
+                <span className="text-gradient">{s.n}</span>
               </div>
-              <h3 className="mt-6 text-lg font-semibold text-slate-900">{s.title}</h3>
-              <p className="mt-2 text-sm text-slate-500 leading-relaxed max-w-xs mx-auto">
+              <h3 className="mt-6 text-lg font-semibold text-ink-900 tracking-tight">{s.title}</h3>
+              <p className="mt-2.5 text-[15px] text-slate-500 leading-relaxed max-w-xs mx-auto">
                 {s.body}
               </p>
             </div>

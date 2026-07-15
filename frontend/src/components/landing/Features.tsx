@@ -37,33 +37,35 @@ const FEATURES = [
 
 export default function Features() {
   return (
-    <section id="features" className="py-24 sm:py-32">
-      <div className="max-w-6xl mx-auto px-6">
+    <section id="features" className="py-24 sm:py-32 scroll-mt-20">
+      <div className="max-w-content mx-auto px-6">
         {/* Section header */}
         <div className="max-w-2xl">
-          <p className="text-sm font-medium text-blue-600">Everything in one place</p>
-          <h2 className="mt-3 text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900 leading-tight">
+          <p className="text-sm font-semibold text-brand-600 tracking-wide">Everything in one place</p>
+          <h2 className="mt-4 text-display-sm sm:text-display font-semibold text-ink-900">
             The full lead lifecycle,
             <br />
             automated end to end.
           </h2>
-          <p className="mt-5 text-lg text-slate-500 leading-relaxed">
+          <p className="mt-6 text-lg text-slate-500 leading-relaxed tracking-[-0.01em]">
             From the moment a form is submitted to the follow-up email in your outbox —
             LeadPilot handles the busywork so your team only touches leads worth closing.
           </p>
         </div>
 
         {/* Grid */}
-        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-200/60 rounded-3xl overflow-hidden ring-1 ring-slate-200/60">
+        <div className="mt-16 grid sm:grid-cols-2 lg:grid-cols-3 gap-px bg-slate-900/[0.07] rounded-3xl overflow-hidden ring-1 ring-slate-900/[0.07]">
           {FEATURES.map(({ icon: Icon, title, body }) => (
             <div
               key={title}
-              className="group bg-white p-8 hover:bg-slate-50/80 transition-colors"
+              className="group relative bg-white p-8 transition-colors hover:bg-slate-50/70"
             >
-              <div className="w-11 h-11 rounded-xl bg-slate-900 flex items-center justify-center group-hover:scale-105 transition-transform">
+              {/* hover accent line */}
+              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
+              <div className="w-11 h-11 rounded-xl bg-ink-900 flex items-center justify-center shadow-sm transition-all group-hover:scale-105 group-hover:bg-brand-600">
                 <Icon className="w-5 h-5 text-white" />
               </div>
-              <h3 className="mt-5 text-base font-semibold text-slate-900">{title}</h3>
+              <h3 className="mt-5 text-base font-semibold text-ink-900 tracking-tight">{title}</h3>
               <p className="mt-2 text-sm text-slate-500 leading-relaxed">{body}</p>
             </div>
           ))}

@@ -1,23 +1,38 @@
-import { Zap } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { Zap, ArrowLeft } from 'lucide-react';
 import LeadForm from '../components/leads/LeadForm';
 
 export default function SubmitLeadPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-blue-50 py-12 px-4">
+    <div className="relative min-h-screen bg-slate-50 py-14 px-4 overflow-hidden">
+      {/* Ambient glow */}
+      <div className="absolute inset-0 -z-10">
+        <div className="absolute -top-24 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.12),transparent_65%)]" />
+      </div>
+
       <div className="max-w-2xl mx-auto">
+        {/* Back link */}
+        <Link
+          to="/"
+          className="inline-flex items-center gap-1.5 text-sm text-slate-500 hover:text-ink-900 transition-colors mb-8"
+        >
+          <ArrowLeft className="w-4 h-4" />
+          Back to home
+        </Link>
+
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-blue-600 mb-4 shadow-lg shadow-blue-600/25">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-brand-gradient mb-5 shadow-glow">
             <Zap className="w-6 h-6 text-white" />
           </div>
-          <h1 className="text-3xl font-bold text-slate-900">Get a Free Consultation</h1>
-          <p className="text-slate-500 mt-2 text-sm max-w-md mx-auto">
-            Tell us about your project. Our AI will qualify your request and we'll reach out within 24 hours.
+          <h1 className="text-4xl font-semibold text-ink-900 tracking-tighter">Get a free consultation</h1>
+          <p className="text-slate-500 mt-3 text-[15px] max-w-md mx-auto leading-relaxed">
+            Tell us about your project. Our AI qualifies your request instantly and we'll reach out within 24 hours.
           </p>
         </div>
 
         {/* Form */}
-        <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-8">
+        <div className="bg-white rounded-3xl ring-1 ring-slate-900/[0.07] shadow-card p-8 sm:p-10">
           <LeadForm />
         </div>
 
