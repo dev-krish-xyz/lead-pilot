@@ -97,7 +97,7 @@ export default function DashboardPage() {
                 href="/submit"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-4 py-2 bg-brand-gradient text-white text-sm font-medium rounded-xl shadow-glow hover:-translate-y-0.5 transition-transform"
+                className="px-4 py-2 bg-ink-900 text-white text-sm font-medium rounded-xl shadow-sm hover:bg-ink-800 hover:-translate-y-0.5 hover:shadow-card transition-all"
               >
                 Open Lead Form
               </a>

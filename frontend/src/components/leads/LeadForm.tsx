@@ -52,7 +52,7 @@ export default function LeadForm() {
         </p>
         <button
           onClick={() => { setForm(EMPTY); setSubmitted(false); }}
-          className="px-5 py-2.5 bg-brand-gradient text-white text-sm font-semibold rounded-xl shadow-glow hover:-translate-y-0.5 transition-transform"
+          className="px-5 py-2.5 bg-ink-900 text-white text-sm font-semibold rounded-xl shadow-sm hover:bg-ink-800 hover:-translate-y-0.5 hover:shadow-card transition-all"
         >
           Submit Another Lead
         </button>
@@ -115,7 +115,7 @@ export default function LeadForm() {
       <button
         type="submit"
         disabled={loading}
-        className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-brand-gradient text-white font-semibold rounded-xl shadow-glow hover:-translate-y-0.5 disabled:opacity-70 disabled:hover:translate-y-0 transition-transform"
+        className="w-full flex items-center justify-center gap-2 py-3.5 px-6 bg-ink-900 text-white font-semibold rounded-xl shadow-sm hover:bg-ink-800 hover:-translate-y-0.5 hover:shadow-card disabled:opacity-70 disabled:hover:translate-y-0 transition-all"
       >
         {loading && <Loader2 className="w-4 h-4 animate-spin" />}
         {loading ? 'Submitting & AI qualifying...' : 'Submit Lead'}

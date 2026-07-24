@@ -1,17 +1,18 @@
 import { Link } from 'react-router-dom';
 import { Check } from 'lucide-react';
 import clsx from 'clsx';
+import Reveal from './Reveal';
 
 const TIERS = [
   {
     name: 'Starter',
     price: '$0',
     period: '/mo',
-    tagline: 'For solo founders testing the waters.',
+    tagline: 'Lead Intelligence to get your pipeline moving.',
     features: [
       'Up to 100 leads / month',
       'AI qualification & scoring',
-      'Live dashboard',
+      'Live dashboard & pipeline',
       'Email draft generation',
     ],
     cta: 'Start free',
@@ -21,13 +22,13 @@ const TIERS = [
     name: 'Growth',
     price: '$49',
     period: '/mo',
-    tagline: 'For teams scaling their inbound engine.',
+    tagline: 'Adds the AI Sales Copilot for scaling teams.',
     features: [
-      'Unlimited leads',
       'Everything in Starter',
-      'n8n workflow automation',
-      'Slack hot-lead alerts',
-      'Pipeline & activity timeline',
+      'Unlimited leads',
+      'AI sales assistant & proposals',
+      'Meeting prep, notes & AI tasks',
+      'n8n automation + Slack alerts',
       'Priority support',
     ],
     cta: 'Start 14-day trial',
@@ -37,13 +38,14 @@ const TIERS = [
     name: 'Enterprise',
     price: 'Custom',
     period: '',
-    tagline: 'For organizations with bespoke needs.',
+    tagline: 'The complete AI Revenue OS for your org.',
     features: [
       'Everything in Growth',
-      'SSO & role-based access',
-      'Custom AI models',
-      'Dedicated infrastructure',
-      'SLA & onboarding',
+      'Customer success suite',
+      'Workflow builder & AI agents',
+      'Knowledge base + integrations',
+      'Multi-tenant orgs, SSO & audit logs',
+      'SLA & dedicated onboarding',
     ],
     cta: 'Contact sales',
     highlighted: false,
@@ -54,25 +56,26 @@ export default function Pricing() {
   return (
     <section id="pricing" className="py-24 sm:py-32 scroll-mt-20">
       <div className="max-w-content mx-auto px-6">
-        <div className="text-center max-w-2xl mx-auto">
-          <p className="text-sm font-semibold text-brand-600 tracking-wide">Pricing</p>
+        <Reveal className="text-center max-w-2xl mx-auto">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">Pricing</p>
           <h2 className="mt-4 text-display-sm sm:text-display font-bold text-ink-900">
             Simple, <span className="font-editorial font-normal text-gradient">honest</span> pricing.
           </h2>
           <p className="mt-6 text-lg text-slate-500 tracking-[-0.01em]">
-            Start free. Upgrade when your pipeline does.
+            Start free. Grow into the full Revenue OS.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-16 grid lg:grid-cols-3 gap-6 items-start">
-          {TIERS.map((t) => (
-            <div
+          {TIERS.map((t, i) => (
+            <Reveal
               key={t.name}
+              delay={i * 110}
               className={clsx(
-                'rounded-3xl p-8 transition-all',
+                'rounded-3xl p-8 transition-[transform,box-shadow] duration-300',
                 t.highlighted
-                  ? 'bg-ink-900 text-white shadow-float lg:-mt-4 lg:mb-4 relative overflow-hidden'
-                  : 'bg-white ring-1 ring-slate-900/[0.08] shadow-soft hover:shadow-card'
+                  ? 'bg-ink-900 text-white shadow-float lg:-mt-4 lg:mb-4 relative overflow-hidden hover:-translate-y-1'
+                  : 'bg-white ring-1 ring-slate-900/[0.08] shadow-soft hover:shadow-card hover:-translate-y-1'
               )}
             >
               {t.highlighted && (
@@ -124,7 +127,7 @@ export default function Pricing() {
                   ))}
                 </ul>
               </div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

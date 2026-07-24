@@ -1,10 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
-  ArrowRight, Sparkles, Building2, Mail, Star,
-  Bell, CheckCircle2, Zap,
+  ArrowRight, Sparkles, Star, Bell, Zap, Trophy, Bot, TrendingUp,
 } from 'lucide-react';
-import ScoreRing from '../ui/ScoreRing';
-import Badge from '../ui/Badge';
 
 export default function Hero() {
   return (
@@ -28,32 +25,31 @@ export default function Hero() {
               <Sparkles className="w-3 h-3" />
               New
             </span>
-            <span className="text-sm text-slate-600 font-medium">AI qualification in under 3 seconds</span>
+            <span className="text-sm text-slate-600 font-medium">From AI qualification to a full Revenue OS</span>
           </div>
         </div>
 
         {/* Headline — sans + editorial serif accent */}
         <h1 className="animate-fade-up delay-1 mt-9 text-center font-bold text-ink-900 text-display-sm sm:text-display lg:text-display-lg">
-          Turn every lead into
+          Your entire revenue
           <br />
-          <span>a </span>
-          <span className="font-editorial font-normal text-gradient pr-1">qualified</span>
-          <span> opportunity.</span>
+          <span>engine, on </span>
+          <span className="font-editorial font-normal text-gradient pr-1">autopilot.</span>
         </h1>
 
         {/* Subhead */}
         <p className="animate-fade-up delay-2 mt-7 text-center text-lg sm:text-xl text-slate-500 max-w-2xl mx-auto leading-relaxed">
-          LeadPilot captures, scores, and routes inbound leads automatically — with
-          AI qualification, pipeline automation, and instant alerts on the ones that matter.
+          LeadPilot captures, qualifies, and converts customers end to end — AI lead
+          intelligence, a sales copilot, and customer success, unified in one Revenue OS.
         </p>
 
         {/* CTAs */}
         <div className="animate-fade-up delay-3 mt-10 flex flex-col sm:flex-row items-center justify-center gap-3">
           <Link
             to="/submit"
-            className="group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white rounded-2xl bg-brand-gradient animate-shimmer shadow-glow hover:-translate-y-0.5 transition-transform"
+            className="group inline-flex items-center gap-2 px-6 py-3.5 text-sm font-semibold text-white rounded-2xl bg-ink-900 shadow-card hover:bg-ink-800 hover:-translate-y-0.5 hover:shadow-float transition-all"
           >
-            Start qualifying free
+            Start free
             <ArrowRight className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
           </Link>
           <Link
@@ -68,12 +64,13 @@ export default function Hero() {
         <div className="animate-fade-in delay-4 mt-9 flex flex-col sm:flex-row items-center justify-center gap-x-5 gap-y-3">
           <div className="flex -space-x-2.5">
             {AVATARS.map((a) => (
-              <div
-                key={a.initials}
-                className={`w-9 h-9 rounded-full ring-2 ring-white flex items-center justify-center text-[11px] font-semibold text-white ${a.bg}`}
-              >
-                {a.initials}
-              </div>
+              <img
+                key={a.src}
+                src={a.src}
+                alt=""
+                className="w-9 h-9 rounded-full ring-2 ring-white object-cover"
+                loading="lazy"
+              />
             ))}
           </div>
           <div className="text-center sm:text-left">
@@ -105,25 +102,27 @@ export default function Hero() {
             </FloatCard>
           </div>
 
-          {/* Floating: qualified toast (top-right) */}
+          {/* Floating: deal won (top-right) */}
           <div className="hidden lg:block absolute -right-12 top-24 z-20 animate-float delay-2">
             <FloatCard>
               <div className="flex items-center gap-2.5">
-                <CheckCircle2 className="w-5 h-5 text-emerald-500 flex-shrink-0" />
+                <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-emerald-400 to-teal-600 flex items-center justify-center flex-shrink-0">
+                  <Trophy className="w-4 h-4 text-white" />
+                </div>
                 <div>
-                  <div className="text-xs font-semibold text-ink-900">Lead qualified</div>
-                  <div className="text-[11px] text-slate-400">in 2.3s by AI</div>
+                  <div className="text-xs font-semibold text-ink-900">Deal won · +$48k</div>
+                  <div className="text-[11px] text-slate-400">Northwind · closed by AI</div>
                 </div>
               </div>
             </FloatCard>
           </div>
 
-          {/* Floating: speed chip (bottom-left) */}
+          {/* Floating: pipeline chip (bottom-left) */}
           <div className="hidden lg:block absolute -left-10 bottom-8 z-20 animate-float delay-4">
             <FloatCard>
               <div className="flex items-center gap-2">
-                <Zap className="w-4 h-4 text-brand-500" />
-                <span className="text-xs font-semibold text-ink-900">6,000 leads/day</span>
+                <TrendingUp className="w-4 h-4 text-emerald-500" />
+                <span className="text-xs font-semibold text-ink-900">$2.4M in pipeline</span>
               </div>
             </FloatCard>
           </div>
@@ -135,12 +134,14 @@ export default function Hero() {
   );
 }
 
+// Stock placeholder portraits (randomuser.me) — stand-ins for real customer
+// photos until testimonial headshots are collected.
 const AVATARS = [
-  { initials: 'SC', bg: 'bg-gradient-to-br from-rose-400 to-pink-500' },
-  { initials: 'MK', bg: 'bg-gradient-to-br from-brand-400 to-indigo-600' },
-  { initials: 'AL', bg: 'bg-gradient-to-br from-emerald-400 to-teal-500' },
-  { initials: 'JD', bg: 'bg-gradient-to-br from-amber-400 to-orange-500' },
-  { initials: 'Rn', bg: 'bg-gradient-to-br from-violet-400 to-fuchsia-500' },
+  { src: 'https://randomuser.me/api/portraits/women/44.jpg' },
+  { src: 'https://randomuser.me/api/portraits/men/32.jpg' },
+  { src: 'https://randomuser.me/api/portraits/women/68.jpg' },
+  { src: 'https://randomuser.me/api/portraits/men/86.jpg' },
+  { src: 'https://randomuser.me/api/portraits/women/21.jpg' },
 ];
 
 // ── Floating glass card ───────────────────────────────────────────────────────
@@ -153,9 +154,13 @@ function FloatCard({ children }: { children: React.ReactNode }) {
   );
 }
 
-// ── Floating dashboard preview ────────────────────────────────────────────────
+// ── Floating Revenue OS preview ───────────────────────────────────────────────
+
+const REV_BARS = [40, 52, 48, 63, 72, 69, 88, 94, 81];
+const AGENTS = ['Lead Qualifier', 'Follow-up Writer', 'Meeting Prep', 'Churn Watcher'];
 
 function ProductMock() {
+  const maxBar = Math.max(...REV_BARS);
   return (
     <div className="relative">
       {/* Soft muted halo behind card */}
@@ -177,48 +182,50 @@ function ProductMock() {
 
         {/* Body */}
         <div className="p-5 sm:p-7 bg-gradient-to-b from-white to-slate-50/60">
-          {/* Stat tiles */}
-          <div className="grid grid-cols-3 gap-3">
-            <MockStat label="Total Leads" value="1,284" trend="+12%" />
-            <MockStat label="Hot Leads"   value="196"   trend="+8%" accent />
-            <MockStat label="Avg. Score"  value="72"    trend="+3.4" />
+          {/* Stat tiles — spanning the whole OS, not just leads */}
+          <div className="grid grid-cols-4 gap-3">
+            <MockStat label="Revenue"   value="$128k" delta="+14%" />
+            <MockStat label="Pipeline"  value="$2.4M" delta="+9%"  />
+            <MockStat label="Customers" value="218"   delta="+12"  />
+            <MockStat label="Win Rate"  value="34%"   delta="+3.4" />
           </div>
 
           <div className="mt-4 grid grid-cols-3 gap-3">
-            {/* Featured lead card */}
+            {/* Revenue chart */}
             <div className="col-span-2 rounded-2xl bg-white ring-1 ring-slate-900/[0.06] shadow-soft p-4">
-              <div className="flex items-start justify-between">
-                <div>
-                  <div className="text-sm font-semibold text-ink-900">Sarah Chen</div>
-                  <div className="flex items-center gap-1 text-xs text-slate-400 mt-0.5">
-                    <Building2 className="w-3 h-3" /> Northwind Analytics
+              <div className="flex items-center justify-between">
+                <div className="text-sm font-semibold text-ink-900">Revenue</div>
+                <div className="text-[11px] text-slate-400">Last 9 months</div>
+              </div>
+              <div className="mt-4 flex items-end gap-1.5 sm:gap-2 h-24">
+                {REV_BARS.map((b, i) => (
+                  <div key={i} className="flex-1 h-full flex items-end">
+                    <div
+                      className="w-full rounded-t-md bg-gradient-to-t from-brand-500 to-violet-500"
+                      style={{ height: `${(b / maxBar) * 100}%` }}
+                    />
                   </div>
-                </div>
-                <ScoreRing score={94} size={46} />
+                ))}
               </div>
-              <div className="flex flex-wrap gap-1.5 mt-3">
-                <Badge type="status" value="QUALIFIED" />
-                <Badge type="urgency" value="Critical" />
-                <Badge type="budget" value="Enterprise" />
-              </div>
-              <p className="mt-3 text-xs text-slate-500 leading-relaxed">
-                High-intent enterprise lead. Clear budget, urgent timeline, strong fit
-                for the AI automation package.
-              </p>
             </div>
 
-            {/* Email draft peek */}
+            {/* AI agents live */}
             <div className="rounded-2xl bg-ink-900 p-4 text-white relative overflow-hidden">
               <div className="absolute -top-8 -right-8 w-24 h-24 bg-brand-500/30 blur-2xl rounded-full" />
               <div className="relative">
                 <div className="flex items-center gap-1.5 text-xs text-slate-300">
-                  <Mail className="w-3.5 h-3.5" /> AI Draft
+                  <Bot className="w-3.5 h-3.5" /> AI Agents
                 </div>
-                <p className="mt-2.5 text-[11px] leading-relaxed text-slate-300">
-                  Hi Sarah — noticed Northwind is scaling its analytics team fast…
-                </p>
-                <div className="mt-3 h-1.5 w-3/4 bg-white/15 rounded-full" />
-                <div className="mt-1.5 h-1.5 w-1/2 bg-white/10 rounded-full" />
+                <div className="mt-3 space-y-2.5">
+                  {AGENTS.map((a, i) => (
+                    <div key={a} className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] text-slate-300 truncate">{a}</span>
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full flex-shrink-0 ${i < 3 ? 'bg-emerald-400 animate-pulse' : 'bg-slate-600'}`}
+                      />
+                    </div>
+                  ))}
+                </div>
               </div>
             </div>
           </div>
@@ -228,19 +235,19 @@ function ProductMock() {
   );
 }
 
+// Values stay a strong neutral ink; only the delta carries color — and it
+// carries meaning (green = up). Restraint reads premium; a 4-color row reads AI.
 function MockStat({
-  label, value, trend, accent,
+  label, value, delta,
 }: {
-  label: string; value: string; trend: string; accent?: boolean;
+  label: string; value: string; delta: string;
 }) {
   return (
-    <div className="rounded-2xl bg-white ring-1 ring-slate-900/[0.06] shadow-soft p-4">
-      <div className="text-xs text-slate-400">{label}</div>
+    <div className="rounded-2xl bg-white ring-1 ring-slate-900/[0.06] shadow-soft p-3.5">
+      <div className="text-[11px] text-slate-400">{label}</div>
       <div className="flex items-baseline gap-1.5 mt-1">
-        <span className={accent ? 'text-2xl font-bold text-brand-600' : 'text-2xl font-bold text-ink-900'}>
-          {value}
-        </span>
-        <span className="text-[10px] font-semibold text-emerald-500">{trend}</span>
+        <span className="text-lg sm:text-xl font-bold tracking-tight text-ink-900">{value}</span>
+        <span className="text-[10px] font-semibold text-emerald-500">{delta}</span>
       </div>
     </div>
   );

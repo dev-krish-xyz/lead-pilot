@@ -1,6 +1,7 @@
 import { Check } from 'lucide-react';
 import ScoreRing from '../ui/ScoreRing';
 import Badge from '../ui/Badge';
+import Reveal from './Reveal';
 
 export default function Showcase() {
   return (
@@ -9,8 +10,8 @@ export default function Showcase() {
 
         {/* ── Block 1: AI Qualification ─────────────────────────────────────── */}
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
-          <div>
-            <p className="text-sm font-semibold text-brand-600 tracking-wide">AI Qualification</p>
+          <Reveal>
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">AI Qualification</p>
             <h2 className="mt-4 text-display-sm sm:text-[2.75rem] leading-[1.08] tracking-tighter font-bold text-ink-900">
               Know exactly who to call <span className="font-editorial font-normal text-gradient">first.</span>
             </h2>
@@ -33,12 +34,12 @@ export default function Showcase() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
 
           {/* Visual */}
-          <div className="relative">
+          <Reveal className="relative" delay={140} scale>
             <div className="absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.14),transparent_70%)] blur-2xl -z-10" />
-            <div className="rounded-3xl bg-white ring-1 ring-slate-900/[0.07] shadow-card p-6 sm:p-7">
+            <div className="rounded-3xl bg-white ring-1 ring-slate-900/[0.07] shadow-card p-6 sm:p-7 transition-transform duration-500 hover:-translate-y-1">
               <div className="flex items-center gap-5">
                 <ScoreRing score={94} size={76} />
                 <div>
@@ -69,25 +70,25 @@ export default function Showcase() {
                 </div>
               </div>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* ── Block 2: Pipeline (reversed) ──────────────────────────────────── */}
         <div className="grid lg:grid-cols-2 gap-14 lg:gap-20 items-center">
           {/* Visual first on desktop */}
-          <div className="relative lg:order-1 order-2">
+          <Reveal className="relative lg:order-1 order-2" delay={140} scale>
             <div className="absolute -inset-8 bg-[radial-gradient(ellipse_at_center,rgba(139,92,246,0.14),transparent_70%)] blur-2xl -z-10" />
-            <div className="rounded-3xl bg-white ring-1 ring-slate-900/[0.07] shadow-card p-5 sm:p-6">
+            <div className="rounded-3xl bg-white ring-1 ring-slate-900/[0.07] shadow-card p-5 sm:p-6 transition-transform duration-500 hover:-translate-y-1">
               <div className="grid grid-cols-3 gap-3">
                 <MiniColumn title="Qualified" count={12} tone="brand"   heights={[70, 50, 40]} />
                 <MiniColumn title="Contacted" count={8}  tone="violet"  heights={[60, 44]} />
                 <MiniColumn title="Won"       count={5}  tone="emerald" heights={[54, 38, 30]} />
               </div>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="lg:order-2 order-1">
-            <p className="text-sm font-semibold text-brand-600 tracking-wide">Pipeline &amp; Automation</p>
+          <Reveal className="lg:order-2 order-1">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">Pipeline &amp; Automation</p>
             <h2 className="mt-4 text-display-sm sm:text-[2.75rem] leading-[1.08] tracking-tighter font-bold text-ink-900">
               Every stage, automated and <span className="font-editorial font-normal text-gradient">visible.</span>
             </h2>
@@ -110,7 +111,7 @@ export default function Showcase() {
                 </li>
               ))}
             </ul>
-          </div>
+          </Reveal>
         </div>
       </div>
     </section>

@@ -1,12 +1,14 @@
 import { Link } from 'react-router-dom';
-import { Zap } from 'lucide-react';
+import { Zap, Github, Twitter, Linkedin } from 'lucide-react';
 
 const COLUMNS = [
   {
-    title: 'Product',
+    title: 'Platform',
     links: [
-      { label: 'Features', href: '#features' },
-      { label: 'Workflow', href: '#workflow' },
+      { label: 'Lead Intelligence', href: '#platform' },
+      { label: 'AI Sales Copilot', href: '#platform' },
+      { label: 'Customer Success', href: '#platform' },
+      { label: 'AI Revenue OS', href: '#platform' },
       { label: 'Pricing', href: '#pricing' },
       { label: 'Dashboard', href: '/app' },
     ],
@@ -53,8 +55,31 @@ export default function Footer() {
               <span className="font-semibold text-ink-900 tracking-tight">LeadPilot</span>
             </div>
             <p className="mt-4 text-sm text-slate-500 max-w-xs leading-relaxed">
-              AI lead qualification & client onboarding, from first form fill to closed deal.
+              The AI Revenue OS — capture, qualify, convert, and manage customers, from first
+              form fill to closed deal and beyond.
             </p>
+
+            {/* Status pill */}
+            <div className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 ring-1 ring-emerald-600/10">
+              <span className="relative flex h-1.5 w-1.5">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
+              </span>
+              <span className="text-xs font-medium text-emerald-700">All systems operational</span>
+            </div>
+
+            {/* Socials */}
+            <div className="mt-5 flex items-center gap-2">
+              {[Github, Twitter, Linkedin].map((Icon, i) => (
+                <a
+                  key={i}
+                  href="#"
+                  className="w-8 h-8 rounded-lg ring-1 ring-slate-900/[0.08] flex items-center justify-center text-slate-400 hover:text-ink-900 hover:ring-slate-900/[0.2] hover:-translate-y-0.5 transition-all"
+                >
+                  <Icon className="w-4 h-4" />
+                </a>
+              ))}
+            </div>
           </div>
 
           {/* Link columns */}

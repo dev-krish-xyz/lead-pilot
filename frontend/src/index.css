@@ -151,6 +151,51 @@ body {
   }
 }
 
+/* ── Scroll reveal — IntersectionObserver toggles .is-visible ─────────────────
+   One shared primitive drives all below-the-fold motion. Easing matches the
+   hero's fade-up so the whole page moves with one hand. */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+  will-change: opacity, transform;
+}
+.reveal-blur { filter: blur(10px); }
+.reveal-scale { transform: translateY(28px) scale(0.97); }
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+  filter: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal-blur,
+  .reveal-scale {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    transition: none;
+  }
+}
+
+/* Slow drift of the signature gradient text — subtle life, not a rave */
+@keyframes gradient-pan {
+  0%, 100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+.animate-gradient-text {
+  background-size: 200% auto;
+  animation: gradient-pan 8s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-gradient-text { animation: none; }
+}
+
 html { scroll-behavior: smooth; }
 
 /* Scrollbar styling */

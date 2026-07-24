@@ -1,3 +1,5 @@
+import Reveal from './Reveal';
+
 const COMPANIES = [
   'Northwind', 'Acme Corp', 'Lumen', 'Vertex', 'Quantic',
   'Helio', 'Basecraft', 'Nova Labs', 'Meridian', 'Orbital',
@@ -6,9 +8,11 @@ const COMPANIES = [
 export default function TrustBar() {
   return (
     <section className="py-16">
-      <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
-        Trusted by revenue teams at fast-growing companies
-      </p>
+      <Reveal>
+        <p className="text-center text-xs font-semibold uppercase tracking-[0.2em] text-slate-400">
+          Trusted by revenue teams at fast-growing companies
+        </p>
+      </Reveal>
 
       {/* Fading marquee */}
       <div className="relative mt-10 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_14%,black_86%,transparent)]">

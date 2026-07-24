@@ -1,3 +1,5 @@
+import Reveal from './Reveal';
+
 const STATS = [
   { value: '< 3s',  label: 'Average time to qualify a lead' },
   { value: '100%',  label: 'Of leads scored automatically' },
@@ -16,7 +18,7 @@ export default function StatsBand() {
       </div>
 
       <div className="relative max-w-content mx-auto px-6">
-        <div className="max-w-2xl">
+        <Reveal className="max-w-2xl">
           <h2 className="text-display-sm sm:text-[2.75rem] leading-[1.06] tracking-tighter font-bold">
             Built for speed,
             <br />
@@ -26,17 +28,17 @@ export default function StatsBand() {
             Running on a free, OpenAI-compatible LLM — you get enterprise-grade
             qualification without an enterprise invoice.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-          {STATS.map((s) => (
-            <div key={s.label} className="relative">
+          {STATS.map((s, i) => (
+            <Reveal key={s.label} className="relative" delay={i * 110}>
               <div className="absolute -left-3 top-1 bottom-1 w-px bg-gradient-to-b from-transparent via-white/15 to-transparent hidden lg:block first:hidden" />
               <div className="text-5xl sm:text-6xl font-semibold tracking-tighter bg-gradient-to-b from-white to-white/50 bg-clip-text text-transparent">
                 {s.value}
               </div>
               <div className="mt-3 text-sm text-slate-400 leading-snug max-w-[11rem]">{s.label}</div>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>

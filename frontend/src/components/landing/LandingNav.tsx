@@ -5,6 +5,7 @@ import clsx from 'clsx';
 
 const LINKS = [
   { label: 'Features',  href: '#features'  },
+  { label: 'Platform',  href: '#platform'  },
   { label: 'Workflow',  href: '#workflow'  },
   { label: 'Pricing',   href: '#pricing'   },
 ];
