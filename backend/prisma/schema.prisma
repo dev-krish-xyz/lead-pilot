@@ -7,11 +7,64 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
+// ── Auth & Multi-Tenancy ───────────────────────────────────────────────────────
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  name         String
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  memberships Membership[]
+
+  @@map("users")
+}
+
+model Workspace {
+  id        String   @id @default(cuid())
+  name      String
+  slug      String   @unique
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  memberships Membership[]
+  leads       Lead[]
+  customers   Customer[]
+  projects    Project[]
+  activities  Activity[]
+
+  @@map("workspaces")
+}
+
+enum MembershipRole {
+  OWNER
+  ADMIN
+  MEMBER
+  VIEWER
+}
+
+model Membership {
+  id          String         @id @default(cuid())
+  userId      String
+  user        User           @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspaceId String
+  workspace   Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  role        MembershipRole @default(MEMBER)
+  createdAt   DateTime       @default(now())
+
+  @@unique([userId, workspaceId])
+  @@map("memberships")
+}
+
 // ── Lead Model ────────────────────────────────────────────────────────────────
 model Lead {
   id              String     @id @default(cuid())
+  workspaceId     String
+  workspace       Workspace  @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
   name            String
-  email           String     @unique
+  email           String
   company         String
   website         String?
   budget          String
@@ -20,7 +73,7 @@ model Lead {
   message         String     @db.Text
   status          LeadStatus @default(NEW)
 
-  // AI Qualification results (populated by Phase 2 workflow)
+  // AI Qualification results (populated by the Groq qualification pipeline)
   leadScore          Int?
   industry           String?
   companySize        String?
@@ -36,6 +89,7 @@ model Lead {
 
   activities Activity[]
 
+  @@unique([workspaceId, email])
   @@map("leads")
 }
 
@@ -48,11 +102,82 @@ enum LeadStatus {
   LOST
 }
 
+// ── CRM Core: Customers + Projects ────────────────────────────────────────────
+
+enum CustomerHealth {
+  HEALTHY
+  AT_RISK
+  CHURNING
+}
+
+model Customer {
+  id          String         @id @default(cuid())
+  workspaceId String
+  workspace   Workspace      @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  company     String
+  contact     String
+  email       String
+  plan        String
+  mrr         Int
+  health      CustomerHealth @default(HEALTHY)
+  since       DateTime       @default(now())
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  projects   Project[]
+  activities Activity[]
+
+  @@unique([workspaceId, email])
+  @@map("customers")
+}
+
+enum ProjectStatus {
+  PLANNING
+  IN_PROGRESS
+  REVIEW
+  DELIVERED
+}
+
+model Project {
+  id          String        @id @default(cuid())
+  workspaceId String
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  customerId  String
+  // Restrict, not Cascade — deleting a Customer should not silently wipe out
+  // its project history. customerService.deleteCustomer blocks the delete
+  // with a friendly 409 before this constraint would ever fire.
+  customer    Customer      @relation(fields: [customerId], references: [id], onDelete: Restrict)
+  name        String
+  owner       String
+  status      ProjectStatus @default(PLANNING)
+  progress    Int           @default(0)
+  due         DateTime?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  activities Activity[]
+
+  @@map("projects")
+}
+
 // ── Activity Timeline Model ───────────────────────────────────────────────────
+// One shared timeline table across every domain. Exactly one of leadId /
+// customerId / projectId is set per row — Prisma has no native polymorphic
+// relation, so this is the pragmatic nullable-FK-per-type alternative.
 model Activity {
-  id       String       @id @default(cuid())
-  leadId   String
-  lead     Lead         @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  id          String       @id @default(cuid())
+  workspaceId String
+  workspace   Workspace    @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  leadId     String?
+  lead       Lead?         @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  customerId String?
+  customer   Customer?     @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  projectId  String?
+  project    Project?      @relation(fields: [projectId], references: [id], onDelete: Cascade)
+
   type     ActivityType
   message  String
   metadata Json?
@@ -68,4 +193,8 @@ enum ActivityType {
   STATUS_UPDATED
   EMAIL_DRAFTED
   SLACK_NOTIFIED
+  CUSTOMER_CREATED
+  CUSTOMER_UPDATED
+  PROJECT_CREATED
+  PROJECT_UPDATED
 }

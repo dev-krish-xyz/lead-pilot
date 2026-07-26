@@ -6,22 +6,41 @@ import { triggerN8nWebhook } from './n8nService';
 import { sendSlackAlert } from './slackService';
 import { CreateLeadDto, LeadQueryParams, DashboardStats } from '../types';
 
+// ── Public capture-form workspace resolution ──────────────────────────────────
+// POST /api/leads is the public, unauthenticated lead-capture form — there is no
+// req.user to read a workspaceId from. Until this is a true multi-tenant product
+// with per-workspace capture keys, every public submission lands in the single
+// earliest-created workspace.
+
+const getDefaultWorkspaceId = async (): Promise<string> => {
+  const workspace = await prisma.workspace.findFirst({ orderBy: { createdAt: 'asc' } });
+  if (!workspace) {
+    const err = new Error('No workspace exists yet to receive leads.') as Error & { statusCode?: number };
+    err.statusCode = 503;
+    throw err;
+  }
+  return workspace.id;
+};
+
 // ── Create + AI Qualification Workflow ────────────────────────────────────────
 //
 // Flow:  save raw lead
 //        → trigger n8n webhook (async, fire-and-forget)
-//        → OpenAI qualification (structured output)
+//        → Groq qualification (structured output)
 //        → generate email draft
 //        → update lead with AI results
 //        → if score >= 80: Slack alert
 //        → log all activities
 
 export const createLead = async (data: CreateLeadDto) => {
+  const workspaceId = await getDefaultWorkspaceId();
+
   // 1. Persist the raw lead immediately
-  const lead = await prisma.lead.create({ data });
+  const lead = await prisma.lead.create({ data: { ...data, workspaceId } });
 
   await logActivity(
-    lead.id,
+    workspaceId,
+    { leadId: lead.id },
     ActivityType.LEAD_CREATED,
     `Lead created for ${lead.name} from ${lead.company}`
   );
@@ -29,14 +48,14 @@ export const createLead = async (data: CreateLeadDto) => {
   // 2. Trigger n8n webhook — non-blocking, never fails the request
   triggerN8nWebhook(lead).catch(console.error);
 
-  // 3. Run AI qualification (skipped if OPENAI_API_KEY not set)
+  // 3. Run AI qualification (skipped if GROQ_API_KEY not set)
   if (!process.env.GROQ_API_KEY) {
     console.warn('[AI] GROQ_API_KEY not set — skipping qualification');
     return lead;
   }
 
   try {
-    // 3a. Qualify lead with structured OpenAI output
+    // 3a. Qualify lead with structured Groq output
     const qualification = await qualifyLead({ ...data, id: lead.id });
 
     // 3b. Generate personalized follow-up email draft
@@ -61,14 +80,16 @@ export const createLead = async (data: CreateLeadDto) => {
     });
 
     await logActivity(
-      lead.id,
+      workspaceId,
+      { leadId: lead.id },
       ActivityType.AI_QUALIFIED,
       `AI Score: ${qualification.leadScore}/100 — ${qualification.urgency} urgency, ${qualification.budgetCategory} budget`,
       { score: qualification.leadScore, industry: qualification.industry }
     );
 
     await logActivity(
-      lead.id,
+      workspaceId,
+      { leadId: lead.id },
       ActivityType.EMAIL_DRAFTED,
       'Personalized follow-up email draft generated'
     );
@@ -77,7 +98,8 @@ export const createLead = async (data: CreateLeadDto) => {
     if (qualification.leadScore >= 80) {
       await sendSlackAlert(data, qualification.leadScore, qualification.aiSummary, qualification.recommendedService);
       await logActivity(
-        lead.id,
+        workspaceId,
+        { leadId: lead.id },
         ActivityType.SLACK_NOTIFIED,
         `Slack hot-lead alert sent (score: ${qualification.leadScore})`
       );
@@ -93,12 +115,12 @@ export const createLead = async (data: CreateLeadDto) => {
 
 // ── Read (list with filters + pagination) ─────────────────────────────────────
 
-export const getAllLeads = async (query: LeadQueryParams) => {
+export const getAllLeads = async (query: LeadQueryParams, workspaceId: string) => {
   const page = Math.max(1, parseInt(query.page ?? '1'));
   const limit = Math.min(100, Math.max(1, parseInt(query.limit ?? '10')));
   const skip = (page - 1) * limit;
 
-  const where: Record<string, unknown> = {};
+  const where: Record<string, unknown> = { workspaceId };
 
   if (query.status) {
     where.status = query.status as LeadStatus;
@@ -146,9 +168,9 @@ export const getAllLeads = async (query: LeadQueryParams) => {
 
 // ── Read (single) ─────────────────────────────────────────────────────────────
 
-export const getLeadById = async (id: string) => {
-  return prisma.lead.findUnique({
-    where: { id },
+export const getLeadById = async (id: string, workspaceId: string) => {
+  return prisma.lead.findFirst({
+    where: { id, workspaceId },
     include: {
       activities: { orderBy: { createdAt: 'desc' } },
     },
@@ -157,12 +179,14 @@ export const getLeadById = async (id: string) => {
 
 // ── Update Status ─────────────────────────────────────────────────────────────
 
-export const updateLeadStatus = async (id: string, status: LeadStatus) => {
-  // Fetch previous status before updating for the activity log
-  const existing = await prisma.lead.findUnique({
-    where: { id },
+export const updateLeadStatus = async (id: string, workspaceId: string, status: LeadStatus) => {
+  // Fetch previous status before updating for the activity log; also enforces
+  // workspace ownership since prisma.lead.update by id alone would ignore it.
+  const existing = await prisma.lead.findFirst({
+    where: { id, workspaceId },
     select: { status: true },
   });
+  if (!existing) return null;
 
   const lead = await prisma.lead.update({
     where: { id },
@@ -173,10 +197,11 @@ export const updateLeadStatus = async (id: string, status: LeadStatus) => {
   });
 
   await logActivity(
-    id,
+    workspaceId,
+    { leadId: id },
     ActivityType.STATUS_UPDATED,
-    `Status changed from ${existing?.status ?? 'unknown'} to ${status}`,
-    { previousStatus: existing?.status, newStatus: status }
+    `Status changed from ${existing.status} to ${status}`,
+    { previousStatus: existing.status, newStatus: status }
   );
 
   return lead;
@@ -184,23 +209,25 @@ export const updateLeadStatus = async (id: string, status: LeadStatus) => {
 
 // ── Delete ────────────────────────────────────────────────────────────────────
 
-export const deleteLead = async (id: string) => {
-  return prisma.lead.delete({ where: { id } });
+export const deleteLead = async (id: string, workspaceId: string): Promise<boolean> => {
+  const { count } = await prisma.lead.deleteMany({ where: { id, workspaceId } });
+  return count > 0;
 };
 
 // ── Dashboard Stats ───────────────────────────────────────────────────────────
 
-export const getDashboardStats = async (): Promise<DashboardStats> => {
+export const getDashboardStats = async (workspaceId: string): Promise<DashboardStats> => {
   const [total, hot, qualified, avgResult, byStatus] = await Promise.all([
-    prisma.lead.count(),
-    prisma.lead.count({ where: { leadScore: { gte: 80 } } }),
-    prisma.lead.count({ where: { status: { not: LeadStatus.NEW } } }),
+    prisma.lead.count({ where: { workspaceId } }),
+    prisma.lead.count({ where: { workspaceId, leadScore: { gte: 80 } } }),
+    prisma.lead.count({ where: { workspaceId, status: { not: LeadStatus.NEW } } }),
     prisma.lead.aggregate({
       _avg: { leadScore: true },
-      where: { leadScore: { not: null } },
+      where: { workspaceId, leadScore: { not: null } },
     }),
     prisma.lead.groupBy({
       by: ['status'],
+      where: { workspaceId },
       _count: { status: true },
     }),
   ]);

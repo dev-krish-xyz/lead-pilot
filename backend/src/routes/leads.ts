@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { body } from 'express-validator';
 import * as leadController from '../controllers/leadController';
+import { validate } from '../middleware/validate';
+import { requireAuth } from '../middleware/auth';
 
 const router = Router();
 
@@ -32,15 +34,18 @@ const updateStatusRules = [
 ];
 
 // ── Routes ────────────────────────────────────────────────────────────────────
+//
+// POST / stays public — it's the public lead-capture form's submit endpoint
+// (frontend SubmitLeadPage, no login). Every other route is internal-dashboard-only.
 
 // Stats must be before /:id to avoid being matched as an id
-router.get('/stats', leadController.getDashboardStats);
+router.get('/stats', requireAuth, leadController.getDashboardStats);
 
-router.get('/', leadController.getAllLeads);
-router.post('/', createLeadRules, leadController.createLead);
+router.get('/', requireAuth, leadController.getAllLeads);
+router.post('/', createLeadRules, validate, leadController.createLead);
 
-router.get('/:id', leadController.getLeadById);
-router.patch('/:id/status', updateStatusRules, leadController.updateLeadStatus);
-router.delete('/:id', leadController.deleteLead);
+router.get('/:id', requireAuth, leadController.getLeadById);
+router.patch('/:id/status', requireAuth, updateStatusRules, validate, leadController.updateLeadStatus);
+router.delete('/:id', requireAuth, leadController.deleteLead);
 
 export default router;

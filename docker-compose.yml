@@ -30,6 +30,8 @@ services:
       PORT: 4000
       DATABASE_URL: postgresql://${POSTGRES_USER:-leadpilot}:${POSTGRES_PASSWORD:-leadpilot_secret}@postgres:5432/${POSTGRES_DB:-leadpilot}
       FRONTEND_URL: http://localhost:3000
+      JWT_ACCESS_SECRET: ${JWT_ACCESS_SECRET:?JWT_ACCESS_SECRET must be set}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:?JWT_REFRESH_SECRET must be set}
       GROQ_API_KEY: ${GROQ_API_KEY:-}
       N8N_WEBHOOK_URL: ${N8N_WEBHOOK_URL:-http://n8n:5678/webhook/lead-qualification}
       SLACK_WEBHOOK_URL: ${SLACK_WEBHOOK_URL:-}
@@ -41,8 +43,7 @@ services:
     volumes:
       - ./backend/src:/app/src
       - ./backend/prisma:/app/prisma
-      - ./backend/prisma.config.ts:/app/prisma.config.ts
-    command: sh -c "npx prisma generate && npx prisma db push && npm run dev"
+    command: sh -c "npx prisma generate && npx prisma migrate deploy && npm run dev"
 
   # ── Frontend ─────────────────────────────────────────────────────────────────
   frontend:

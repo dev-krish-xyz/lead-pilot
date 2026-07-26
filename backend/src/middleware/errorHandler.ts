@@ -31,6 +31,15 @@ export const errorHandler = (
     return;
   }
 
+  // Prisma foreign key constraint (e.g. deleting a Customer that still has Projects)
+  if (err.message.includes('Foreign key constraint') || err.message.includes('P2003')) {
+    res.status(409).json({
+      success: false,
+      error: 'This record is still referenced by other data and cannot be deleted.',
+    });
+    return;
+  }
+
   const statusCode = err.statusCode ?? 500;
   res.status(statusCode).json({
     success: false,

@@ -469,6 +469,8 @@ cp .env.example .env
 | `DATABASE_URL` | Postgres connection string | ✅ |
 | `PORT` | Backend port (default `4000`) | |
 | `FRONTEND_URL` | CORS-allowed origin | |
+| `JWT_ACCESS_SECRET` | Signs short-lived access tokens — generate with `openssl rand -hex 32` | ✅ |
+| `JWT_REFRESH_SECRET` | Signs the httpOnly refresh-token cookie — generate separately from the access secret | ✅ |
 | `GROQ_API_KEY` | Groq API key — [console.groq.com](https://console.groq.com), free tier | ✅ |
 | `N8N_WEBHOOK_URL` | n8n webhook endpoint for lead qualification events | |
 | `SLACK_WEBHOOK_URL` | Slack Incoming Webhook URL for alerts | |
