@@ -1,99 +1,101 @@
-import { Brain, Sparkles, HeartHandshake, Boxes } from 'lucide-react';
-import Reveal from './Reveal';
+import { useState } from 'react';
+import { Rise, SectionMark } from './primitives';
 
-// One OS → one visual language. Every module wears the same brand tile; the
-// products read as a single system, not a box of crayons.
 const MODULES = [
   {
-    icon: Brain,
     title: 'Lead Intelligence',
-    tagline: 'Capture, qualify and prioritize every inbound lead automatically.',
-    capabilities: [
-      'Lead Capture', 'AI Qualification', 'Lead Scoring',
-      'Pipeline', 'Dashboard', 'Analytics', 'Notifications',
-    ],
+    tagline: 'Capture, qualify and prioritise every inbound lead automatically.',
+    capabilities: ['Lead capture', 'AI qualification', 'Lead scoring', 'Pipeline', 'Dashboard', 'Analytics', 'Notifications'],
   },
   {
-    icon: Sparkles,
     title: 'AI Sales Copilot',
     tagline: 'An assistant that drafts, prepares and follows up so reps close faster.',
-    capabilities: [
-      'AI Sales Assistant', 'Proposal Generator', 'Meeting Prep',
-      'Calendar', 'AI Notes', 'AI Tasks',
-    ],
+    capabilities: ['Sales assistant', 'Proposal generator', 'Meeting prep', 'Calendar', 'AI notes', 'AI tasks'],
   },
   {
-    icon: HeartHandshake,
     title: 'Customer Success',
     tagline: 'Turn closed deals into delivery, billing and long-term revenue.',
-    capabilities: [
-      'Customers', 'Projects', 'Quotes', 'Invoices',
-      'Documents', 'Team', 'Client Portal', 'Revenue Analytics',
-    ],
+    capabilities: ['Customers', 'Projects', 'Quotes', 'Invoices', 'Documents', 'Team', 'Client portal', 'Revenue analytics'],
   },
   {
-    icon: Boxes,
-    title: 'AI Revenue OS',
+    title: 'Revenue OS',
     tagline: 'Automate the whole business with agents, RAG and an open platform.',
-    capabilities: [
-      'Workflow Builder', 'AI Agents', 'Knowledge Base', 'Website Training',
-      'Integrations', 'API Platform', 'Webhooks', 'Multi-Tenant', 'Audit Logs',
-    ],
+    capabilities: ['Workflow builder', 'AI agents', 'Knowledge base', 'Website training', 'Integrations', 'API platform', 'Webhooks', 'Multi-tenant', 'Audit logs'],
   },
-] as const;
+];
 
 export default function Platform() {
+  const [open, setOpen] = useState(0);
+  const total = MODULES.reduce((n, m) => n + m.capabilities.length, 0);
+
   return (
-    <section id="platform" className="py-24 sm:py-32 scroll-mt-20">
-      <div className="max-w-content mx-auto px-6">
-        {/* Section header */}
-        <Reveal className="max-w-2xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-brand-600">The platform</p>
-          <h2 className="mt-4 text-display-sm sm:text-display font-bold text-ink-900">
-            One OS for the entire
-            <br />
-            revenue <span className="font-editorial font-normal text-gradient animate-gradient-text">lifecycle.</span>
+    <section id="platform" className="scroll-mt-16 py-24 sm:py-32">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
+        <SectionMark index="03" label="The platform" right={`4 products · ${total} capabilities`} />
+        <div className="mt-12 sm:mt-16 grid grid-cols-12 gap-6 items-end">
+          <h2 className="lp-d2 col-span-12 lg:col-span-7">
+            One OS for the <span className="lp-serif">whole</span> revenue lifecycle.
           </h2>
-          <p className="mt-6 text-lg text-slate-500 leading-relaxed tracking-[-0.01em]">
-            Four connected products and 40+ features — from the first inbound lead to
-            delivery, billing and autonomous automation — working as a single system.
+          <p className="col-span-12 lg:col-start-9 lg:col-span-4 text-[17px] leading-[1.6] text-coal/70">
+            Start with lead intelligence. Switch on the rest as you grow — every module shares one
+            data model, one timeline and one set of agents.
           </p>
-        </Reveal>
-
-        {/* Module grid */}
-        <div className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {MODULES.map(({ icon: Icon, title, tagline, capabilities }, i) => (
-            <Reveal
-              key={title}
-              delay={i * 90}
-              className="group relative flex flex-col rounded-2xl bg-white ring-1 ring-slate-900/[0.06] shadow-soft p-6 overflow-hidden transition-[transform,box-shadow] duration-300 hover:-translate-y-1.5 hover:shadow-card"
-            >
-              {/* soft brand glow on hover */}
-              <div className="absolute -top-16 -right-16 w-36 h-36 rounded-full bg-[radial-gradient(circle,rgba(99,102,241,0.20),transparent_70%)] opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              {/* top hairline accent on hover */}
-              <div className="absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brand-400/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity" />
-
-              <div className="relative flex flex-col h-full">
-                <div className="w-11 h-11 rounded-xl bg-gradient-to-br from-brand-500 via-brand-600 to-violet-600 flex items-center justify-center shadow-lg shadow-brand-600/25 transition-transform duration-300 group-hover:scale-105 group-hover:-rotate-3">
-                  <Icon className="w-5 h-5 text-white" />
-                </div>
-                <h3 className="mt-5 text-base font-semibold text-ink-900 tracking-tight">{title}</h3>
-                <p className="mt-2 text-sm text-slate-500 leading-relaxed">{tagline}</p>
-
-                <div className="mt-5 pt-4 border-t border-slate-900/[0.06] flex flex-wrap gap-1.5">
-                  {capabilities.map((c) => (
-                    <span
-                      key={c}
-                      className="px-2 py-0.5 rounded-md text-[11px] font-medium bg-slate-100 text-slate-600 transition-colors group-hover:bg-brand-50 group-hover:text-brand-700"
-                    >
-                      {c}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </Reveal>
-          ))}
         </div>
+
+        <Rise className="mt-16 sm:mt-20">
+          <ul className="border-b border-coal/15">
+            {MODULES.map((m, i) => {
+              const isOpen = open === i;
+              return (
+                <li key={m.title} className="border-t border-coal/15">
+                  <button
+                    onClick={() => setOpen(isOpen ? -1 : i)}
+                    onMouseEnter={() => window.matchMedia('(hover: hover)').matches && setOpen(i)}
+                    aria-expanded={isOpen}
+                    className="group w-full grid grid-cols-12 gap-4 items-baseline py-7 sm:py-9 text-left"
+                  >
+                    <span className="col-span-2 sm:col-span-1 lp-mono text-[13px] text-stone-500">0{i + 1}</span>
+                    <span
+                      className={`col-span-10 sm:col-span-6 text-[30px] sm:text-[44px] leading-[1] tracking-[-0.04em] transition-colors ${
+                        isOpen ? 'text-coal' : 'text-coal/40 group-hover:text-coal'
+                      }`}
+                    >
+                      {m.title}
+                    </span>
+                    <span className="hidden sm:block col-span-4 text-[15px] text-coal/65 leading-snug">{m.tagline}</span>
+                    <span className="hidden sm:flex col-span-1 justify-end">
+                      <span
+                        className={`w-9 h-9 rounded-full grid place-items-center border transition-all duration-500 ${
+                          isOpen ? 'bg-signal border-signal text-white rotate-45' : 'border-coal/20 text-coal'
+                        }`}
+                      >
+                        <svg viewBox="0 0 12 12" className="w-3 h-3"><path d="M6 1v10M1 6h10" stroke="currentColor" strokeWidth="1.4" /></svg>
+                      </span>
+                    </span>
+                  </button>
+                  <div
+                    className={`grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] ${
+                      isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <div className="grid grid-cols-12 gap-4 pb-9">
+                        <p className="sm:hidden col-span-12 text-[15px] text-coal/65">{m.tagline}</p>
+                        <ul className="col-span-12 sm:col-start-2 sm:col-span-11 flex flex-wrap gap-2">
+                          {m.capabilities.map((c) => (
+                            <li key={c} className="text-[14px] px-3.5 py-2 rounded-full bg-paper-2 border border-coal/10">
+                              {c}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </Rise>
       </div>
     </section>
   );

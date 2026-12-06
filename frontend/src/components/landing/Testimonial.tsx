@@ -1,40 +1,29 @@
-import { Star } from 'lucide-react';
-import Reveal from './Reveal';
+import { Rise } from './primitives';
 
 export default function Testimonial() {
   return (
-    <section className="py-24 sm:py-32 bg-slate-50/60 border-y border-slate-900/[0.05] relative overflow-hidden">
-      {/* faint centered bloom so the quote sits in light, not on flat grey */}
-      <div className="absolute inset-x-0 top-1/2 -translate-y-1/2 h-[26rem] bg-[radial-gradient(ellipse_at_center,rgba(99,102,241,0.08),transparent_65%)] pointer-events-none" />
-
-      <Reveal className="relative max-w-3xl mx-auto px-6 text-center">
-        <div className="flex items-center justify-center gap-1">
-          {[...Array(5)].map((_, i) => (
-            <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
-          ))}
+    <section className="py-28 sm:py-40">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 grid grid-cols-12 gap-6">
+        <div className="col-span-12 lg:col-span-2">
+          <span className="lp-serif text-signal text-[120px] leading-[0.6] block select-none" aria-hidden>
+            “
+          </span>
         </div>
-
-        <blockquote className="mt-8 text-2xl sm:text-[2.125rem] sm:leading-[1.32] font-medium text-ink-900 tracking-tight">
-          &ldquo;We went from chasing every form fill to only calling leads the AI flagged
-          as&nbsp;hot. Our reps close{' '}
-          <span className="font-editorial font-normal text-gradient">faster</span>, and nothing
-          slips through the cracks{' '}
-          <span className="font-editorial font-normal text-gradient">anymore</span>.&rdquo;
-        </blockquote>
-
-        <div className="mt-10 flex items-center justify-center gap-3.5">
-          {/* gradient-ringed avatar */}
-          <div className="p-[2px] rounded-full bg-gradient-to-br from-brand-400 via-violet-500 to-brand-600">
-            <div className="w-12 h-12 rounded-full bg-ink-900 ring-2 ring-white flex items-center justify-center text-white font-semibold">
-              SC
+        <Rise className="col-span-12 lg:col-span-9">
+          <blockquote className="text-[30px] sm:text-[44px] lg:text-[52px] leading-[1.08] tracking-[-0.035em]">
+            We stopped chasing every form fill. Now we only call the leads LeadPilot flags as hot —
+            our reps close <span className="lp-serif">faster</span>, and nothing slips through the
+            cracks <span className="lp-serif">anymore.</span>
+          </blockquote>
+          <figcaption className="mt-10 flex items-center gap-4 border-t border-coal/15 pt-5">
+            <span className="w-11 h-11 rounded-full bg-coal text-paper grid place-items-center text-[14px]">SC</span>
+            <div>
+              <div className="text-[15px]">Sarah Chen</div>
+              <div className="lp-label text-stone-500 mt-1.5">VP Revenue · Northwind Analytics</div>
             </div>
-          </div>
-          <div className="text-left">
-            <div className="text-sm font-semibold text-ink-900">Sarah Chen</div>
-            <div className="text-sm text-slate-500">VP Revenue, Northwind Analytics</div>
-          </div>
-        </div>
-      </Reveal>
+          </figcaption>
+        </Rise>
+      </div>
     </section>
   );
 }

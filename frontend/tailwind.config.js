@@ -16,6 +16,11 @@ export default {
           700: '#4338ca',
           900: '#312e81',
         },
+        // ── Landing: "Flight Instrument / Editorial" palette ──
+        paper: { DEFAULT: '#F3F0E8', 2: '#EAE6DB', 3: '#DFDACC' },
+        coal:  { DEFAULT: '#121110', 2: '#1C1A17', 3: '#2A2723' },
+        signal: { DEFAULT: '#FF5A1F', soft: '#FFE3D6', deep: '#D9430F' },
+        stone: { 500: '#6E695F', 400: '#8F897D' },
         // Warm-neutral ink for near-black surfaces (softer than pure slate-900)
         ink: {
           900: '#0b0c10',
@@ -26,6 +31,8 @@ export default {
       fontFamily: {
         sans: ['Satoshi', 'Inter', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
         serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+        display: ['Geist', 'Inter', 'system-ui', 'sans-serif'],
+        mono: ['"Geist Mono"', 'ui-monospace', 'SFMono-Regular', 'Menlo', 'monospace'],
       },
       letterSpacing: {
         tightest: '-0.04em',
