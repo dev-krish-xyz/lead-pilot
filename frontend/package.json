@@ -7,7 +7,9 @@
     "dev": "vite",
     "build": "tsc && vite build",
     "preview": "vite preview",
-    "lint": "tsc --noEmit"
+    "lint": "tsc --noEmit",
+    "lint:design": "impeccable detect src/components/landing src/index.css src/pages/LandingPage.tsx",
+    "lint:design:live": "impeccable detect http://localhost:5173/"
   },
   "dependencies": {
     "clsx": "^2.1.0",
@@ -23,6 +25,7 @@
     "@types/react-dom": "^18.2.19",
     "@vitejs/plugin-react": "^4.2.1",
     "autoprefixer": "^10.4.17",
+    "impeccable": "4.13.2",
     "postcss": "^8.4.35",
     "tailwindcss": "^3.4.1",
     "typescript": "^5.3.3",

@@ -64,7 +64,7 @@ export default function LandingNav() {
           </Link>
           <Link
             to="/submit"
-            className="group inline-flex items-center gap-2 h-10 pl-4 pr-3.5 rounded-full bg-coal text-paper text-[14px] hover:bg-signal transition-colors duration-300"
+            className="group inline-flex items-center gap-2 h-10 pl-4 pr-3.5 rounded-full bg-coal text-paper text-[14px] hover:bg-signal hover:text-coal transition-colors duration-300"
           >
             Start free
             <Arrow className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5" />

@@ -1,7 +1,7 @@
 /**
  * Instrument-style semicircular gauge. 0–100 sweep, tick marks every 2,
  * labelled every 20, with the "hot" zone (≥80) inked in signal orange.
- * The needle swings with a slight overshoot — the one playful motion on the page.
+ * The needle eases out exponentially, like a damped instrument.
  */
 export default function Gauge({
   value,
@@ -50,8 +50,8 @@ export default function Gauge({
         y={y + 3}
         textAnchor="middle"
         className="lp-mono"
-        fontSize="8"
-        fill={v >= 80 ? '#FF5A1F' : dark ? 'rgba(243,240,232,0.5)' : 'rgba(18,17,16,0.5)'}
+        fontSize="10"
+        fill={v >= 80 ? (dark ? '#FF5A1F' : '#B23A0B') : dark ? 'rgba(243,240,232,0.66)' : 'rgba(18,17,16,0.7)'}
       >
         {v}
       </text>
@@ -73,7 +73,7 @@ export default function Gauge({
         style={{
           transform: `rotate(${clamped * 1.8 - 90}deg)`,
           transformOrigin: `${cx}px ${cy}px`,
-          transition: 'transform 1.2s cubic-bezier(0.34, 1.45, 0.64, 1)',
+          transition: 'transform 1.2s cubic-bezier(0.16, 1, 0.3, 1)',
         }}
       >
         <line x1={cx} y1={cy + 10} x2={cx} y2={cy - r + 36} stroke={dark ? '#F3F0E8' : '#121110'} strokeWidth="1.6" />

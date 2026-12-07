@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Arrow, Rise, SectionMark } from './primitives';
+import { Arrow, Index, Rise } from './primitives';
 
 const TIERS = [
   {
@@ -38,11 +38,15 @@ export default function Pricing() {
   return (
     <section id="pricing" className="scroll-mt-16 py-24 sm:py-32 border-t border-coal/10">
       <div className="mx-auto max-w-[1360px] px-5 sm:px-8">
-        <SectionMark index="05" label="Pricing" right="No card required" />
-        <div className="mt-12 sm:mt-16 grid grid-cols-12 gap-6 items-end">
+        <div className="grid grid-cols-12 gap-6 items-end">
           <h2 className="lp-d2 col-span-12 lg:col-span-8">
-            Start free. Grow into the <span className="lp-serif">whole</span> OS.
+            <Index n="05" />
+            Start free. Grow into the <span className="text-signal-ink">whole</span> OS.
           </h2>
+          <p className="col-span-12 lg:col-start-9 lg:col-span-4 text-[17px] leading-[1.6] text-coal/75">
+            No credit card to start. Upgrade when the copilot and agents start paying for
+            themselves.
+          </p>
         </div>
 
         <div className="mt-16 sm:mt-20 grid grid-cols-1 lg:grid-cols-3 gap-4 lg:gap-0 lg:border lg:border-coal/15 lg:rounded-[22px] lg:overflow-hidden">
@@ -59,13 +63,13 @@ export default function Pricing() {
               >
                 <div className="h-7 flex items-center justify-between">
                   <span className="lp-label">{t.name}</span>
-                  {t.featured && <span className="lp-label px-2.5 py-1.5 rounded-full bg-signal text-white">Most teams</span>}
+                  {t.featured && <span className="lp-label px-2.5 py-1.5 rounded-full bg-signal text-coal">Most teams</span>}
                 </div>
                 <div className="mt-10 flex items-baseline gap-3">
                   <span className="text-[64px] leading-none tracking-[-0.06em] font-medium">{t.price}</span>
-                  <span className={`lp-mono text-[12px] ${t.featured ? 'text-paper/50' : 'text-stone-500'}`}>{t.period}</span>
+                  <span className={`lp-mono text-[12px] ${t.featured ? 'text-paper/60' : 'text-stone-500'}`}>{t.period}</span>
                 </div>
-                <p className={`mt-4 text-[15px] ${t.featured ? 'text-paper/65' : 'text-coal/65'}`}>{t.tagline}</p>
+                <p className={`mt-4 text-[15px] ${t.featured ? 'text-paper/65' : 'text-coal/70'}`}>{t.tagline}</p>
 
                 <ul className={`mt-8 pt-6 border-t space-y-3.5 flex-1 ${t.featured ? 'border-paper/15' : 'border-coal/10'}`}>
                   {t.features.map((f) => (
@@ -80,7 +84,7 @@ export default function Pricing() {
                   to={t.to}
                   className={`group mt-10 inline-flex items-center justify-between h-12 px-5 rounded-full text-[14.5px] transition-colors duration-300 ${
                     t.featured
-                      ? 'bg-signal text-white hover:bg-paper hover:text-coal'
+                      ? 'bg-signal text-coal hover:bg-paper hover:text-coal'
                       : 'border border-coal/20 hover:bg-coal hover:text-paper hover:border-coal'
                   }`}
                 >

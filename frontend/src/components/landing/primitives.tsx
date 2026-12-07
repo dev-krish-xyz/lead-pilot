@@ -69,30 +69,12 @@ export function usePrefersReducedMotion() {
   return reduced;
 }
 
-/** Numbered editorial section header: "(02) — The system" over a hairline. */
-export function SectionMark({
-  index,
-  label,
-  dark = false,
-  right,
-}: {
-  index: string;
-  label: string;
-  dark?: boolean;
-  right?: ReactNode;
-}) {
+/** Section number, set inside a heading as a figure reference: <h2><Index n="02" />…</h2>. */
+export function Index({ n }: { n: string }) {
   return (
-    <div
-      className={`flex items-center justify-between border-t pt-4 ${
-        dark ? 'border-paper/15 text-paper/60' : 'border-coal/15 text-stone-500'
-      }`}
-    >
-      <span className="lp-label flex items-center gap-3">
-        <span className={dark ? 'text-signal' : 'text-signal'}>({index})</span>
-        {label}
-      </span>
-      {right && <span className="lp-label">{right}</span>}
-    </div>
+    <span className="lp-index" aria-hidden>
+      {n}
+    </span>
   );
 }
 
@@ -119,7 +101,7 @@ export function Rise({
   return (
     <div
       ref={ref}
-      className={`transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.19,1,0.22,1)] motion-reduce:transition-none ${
+      className={`transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(0.16,1,0.3,1)] motion-reduce:transition-none ${
         seen ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6 motion-reduce:opacity-100 motion-reduce:translate-y-0'
       } ${className}`}
       style={{ transitionDelay: `${delay}ms` }}

@@ -34,7 +34,7 @@ export default function Footer() {
         <div className="grid grid-cols-2 md:grid-cols-12 gap-y-10 gap-x-6">
           <div className="col-span-2 md:col-span-4">
             <p className="text-[15px] text-paper/60 max-w-[30ch] leading-relaxed">
-              The AI Revenue OS. Capture, qualify, close and grow — on autopilot.
+              The AI Revenue OS. Capture, qualify, close and grow on autopilot.
             </p>
             <div className="mt-6 inline-flex items-center gap-2 lp-label text-paper/60">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
@@ -43,7 +43,7 @@ export default function Footer() {
           </div>
           {COLS.map((c) => (
             <div key={c.title} className="md:col-span-2">
-              <div className="lp-label text-paper/40">{c.title}</div>
+              <div className="lp-label text-paper/60">{c.title}</div>
               <ul className="mt-5 space-y-3">
                 {(c.links as L[]).map((l) => (
                   <li key={l.label}>
@@ -63,14 +63,17 @@ export default function Footer() {
           ))}
         </div>
 
-        <div className="mt-16 flex flex-col sm:flex-row justify-between gap-3 border-t border-paper/10 pt-5 lp-label text-paper/40">
+        <div className="mt-16 flex flex-col sm:flex-row justify-between gap-3 border-t border-paper/10 pt-5 lp-label text-paper/60">
           <span>© {new Date().getFullYear()} LeadPilot</span>
           <span>Designed for teams who answer fast</span>
         </div>
       </div>
 
-      {/* Studio-style oversized wordmark, bleeding off the bottom edge */}
-      <div aria-hidden className="select-none mt-6 -mb-[0.24em] text-center leading-[0.8] tracking-[-0.07em] font-medium text-[23vw] text-paper/[0.06]">
+      {/* Studio-style oversized wordmark in signal, bleeding off the bottom edge */}
+      <div
+        aria-hidden
+        className="select-none mt-10 -mb-[0.2em] text-center leading-[0.8] tracking-[-0.04em] font-semibold [font-stretch:75%] text-[30vw] text-signal"
+      >
         LeadPilot
       </div>
     </footer>

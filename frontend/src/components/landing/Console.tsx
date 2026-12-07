@@ -167,17 +167,16 @@ export default function Console() {
       ref={rootRef}
       className="relative bg-coal text-paper rounded-[22px] overflow-hidden shadow-[0_40px_80px_-40px_rgba(18,17,16,0.55)]"
     >
-      <div className="absolute inset-0 lp-dots-dark opacity-60 pointer-events-none" />
 
       {/* Header bar */}
       <div className="relative flex items-center justify-between px-5 sm:px-6 h-12 border-b border-paper/10">
         <div className="flex items-center gap-3">
           <span className="w-2 h-2 rounded-full bg-signal lp-live" />
           <span className="lp-label text-paper/80">Live intake</span>
-          <span className="hidden sm:inline lp-label text-paper/35">/ qualification.stream</span>
+          <span className="hidden sm:inline lp-label text-paper/60">/ qualification.stream</span>
         </div>
         <div className="flex items-center gap-4">
-          <span className="hidden md:inline lp-label text-paper/35">Model · OpenAI-compatible</span>
+          <span className="hidden md:inline lp-label text-paper/60">Model · OpenAI-compatible</span>
           <span className="lp-label text-paper/60">
             {String(idx + 1).padStart(2, '0')} / {String(LEADS.length).padStart(2, '0')}
           </span>
@@ -187,7 +186,7 @@ export default function Console() {
       <div className="relative grid grid-cols-12">
         {/* Queue */}
         <div className="hidden lg:block col-span-3 border-r border-paper/10">
-          <div className="px-5 pt-5 pb-3 lp-label text-paper/40">Queue</div>
+          <div className="px-5 pt-5 pb-3 lp-label text-paper/60">Queue</div>
           <ul>
             {LEADS.map((l, i) => {
               const on = i === idx;
@@ -201,18 +200,18 @@ export default function Console() {
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className={`text-[13px] truncate ${on ? 'text-paper' : 'text-paper/55'}`}>
+                      <span className={`text-[13px] truncate ${on ? 'text-paper' : 'text-paper/60'}`}>
                         {l.company}
                       </span>
                       <span
-                        className={`lp-mono text-[11px] tabular-nums ${
-                          on ? 'text-signal' : done ? 'text-paper/55' : 'text-paper/25'
+                        className={`lp-mono text-[12px] tabular-nums ${
+                          on ? 'text-signal' : done ? 'text-paper/60' : 'text-paper/60'
                         }`}
                       >
-                        {on ? (routed ? l.score : '··') : done ? l.score : '—'}
+                        {on ? (routed ? l.score : '··') : done ? l.score : '··'}
                       </span>
                     </div>
-                    <div className="lp-mono text-[10px] text-paper/30 mt-1">
+                    <div className="lp-mono text-[12px] text-paper/60 mt-1">
                       {l.id} · {l.source}
                     </div>
                   </button>
@@ -227,33 +226,32 @@ export default function Console() {
           <div className="flex items-center justify-between">
             <div>
               <div className="text-[15px] font-medium">{lead.name}</div>
-              <div className="lp-mono text-[11px] text-paper/45 mt-0.5">
+              <div className="lp-mono text-[12px] text-paper/60 mt-0.5">
                 {lead.company} · {lead.source}
               </div>
             </div>
-            <span className="lp-label text-paper/35">{lead.id}</span>
+            <span className="lp-label text-paper/60">{lead.id}</span>
           </div>
 
           <div className="relative mt-5 rounded-xl border border-paper/10 bg-paper/[0.03] p-4 min-h-[96px] overflow-hidden">
             <p className="text-[14px] leading-relaxed text-paper/85">
-              <span className="text-paper/40">“</span>
+              <span className="text-paper/60">“</span>
               {lead.message.slice(0, Math.floor(lead.message.length * typed))}
-              {typed < 1 && <span className="lp-caret inline-block w-[7px] h-[15px] -mb-0.5 ml-0.5 bg-signal" />}
-              {typed >= 1 && <span className="text-paper/40">”</span>}
+              {typed >= 1 && <span className="text-paper/60">”</span>}
             </p>
             {reading && (
               <div className="pointer-events-none absolute inset-x-0 top-0 h-1/3 bg-gradient-to-b from-transparent via-signal/20 to-transparent lp-scan" />
             )}
           </div>
 
-          <div className="mt-5 lp-label text-paper/40 flex items-center gap-2">
+          <div className="mt-5 lp-label text-paper/60 flex items-center gap-2">
             Extracted
             {reading && <span className="text-signal normal-case tracking-normal">reading…</span>}
           </div>
           <dl className="mt-3 grid grid-cols-2 gap-px bg-paper/10 rounded-lg overflow-hidden">
             {lead.fields.map(([k, v], i) => (
               <div key={k} className="bg-coal px-3.5 py-3">
-                <dt className="lp-mono text-[10px] text-paper/40 uppercase tracking-wider">{k}</dt>
+                <dt className="lp-mono text-[12px] text-paper/60 uppercase tracking-wider">{k}</dt>
                 <dd
                   className={`mt-1 text-[13px] transition-all duration-500 ${
                     i < fieldsShown ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-1'
@@ -268,7 +266,7 @@ export default function Console() {
             {lead.pains.map((p, i) => (
               <span
                 key={p}
-                className={`lp-mono text-[10.5px] px-2 py-1 rounded-full border border-paper/15 text-paper/70 transition-opacity duration-500 ${
+                className={`lp-mono text-[12px] px-2 py-1 rounded-full border border-paper/15 text-paper/70 transition-opacity duration-500 ${
                   fieldsShown >= lead.fields.length ? 'opacity-100' : 'opacity-0'
                 }`}
                 style={{ transitionDelay: `${i * 120}ms` }}
@@ -281,22 +279,22 @@ export default function Console() {
 
         {/* Gauge + routing */}
         <div className="col-span-12 md:col-span-5 lg:col-span-4 p-5 sm:p-7 flex flex-col">
-          <div className="lp-label text-paper/40">Fit score</div>
+          <div className="lp-label text-paper/60">Fit score</div>
           <div className="mt-4 flex justify-center">
             <Gauge value={extracting ? lead.score : 0} />
           </div>
           <div className="mt-1 flex items-end justify-between">
             <div className="lp-mono tabular-nums leading-none text-[56px] tracking-tight">
               {String(shownScore).padStart(2, '0')}
-              <span className="text-paper/30 text-[18px]">/100</span>
+              <span className="text-paper/60 text-[18px]">/100</span>
             </div>
             <span
               className={`lp-label px-2.5 py-1.5 rounded-full transition-all duration-500 ${
                 routed
                   ? isHot
-                    ? 'bg-signal text-white'
+                    ? 'bg-signal text-coal'
                     : 'bg-paper text-coal'
-                  : 'border border-paper/15 text-paper/30'
+                  : 'border border-paper/15 text-paper/60'
               }`}
             >
               {routed ? lead.verdict : 'Scoring'}
@@ -304,7 +302,7 @@ export default function Console() {
           </div>
 
           <div className="mt-auto pt-6">
-            <div className="lp-label text-paper/40">Routed to</div>
+            <div className="lp-label text-paper/60">Routed to</div>
             <div
               className={`mt-2 flex items-center gap-2 text-[13px] transition-all duration-500 ${
                 routed ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2'
@@ -318,7 +316,7 @@ export default function Console() {
       </div>
 
       {/* Log line */}
-      <div className="relative flex items-center justify-between gap-4 px-5 sm:px-6 h-10 border-t border-paper/10 lp-mono text-[10.5px] text-paper/40">
+      <div className="relative flex items-center justify-between gap-4 px-5 sm:px-6 h-10 border-t border-paper/10 lp-mono text-[12px] text-paper/60">
         <span className="truncate">
           {routed
             ? `✓ ${lead.id} scored ${lead.score} in ${lead.latency} · ${lead.verdict.toLowerCase()} · routed`
