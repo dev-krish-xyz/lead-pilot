@@ -1,122 +1,80 @@
 import { Link } from 'react-router-dom';
-import { Zap, Github, Twitter, Linkedin } from 'lucide-react';
 
-const COLUMNS = [
+const COLS = [
   {
-    title: 'Platform',
+    title: 'Product',
     links: [
       { label: 'Lead Intelligence', href: '#platform' },
       { label: 'AI Sales Copilot', href: '#platform' },
       { label: 'Customer Success', href: '#platform' },
-      { label: 'AI Revenue OS', href: '#platform' },
       { label: 'Pricing', href: '#pricing' },
-      { label: 'Dashboard', href: '/app' },
+      { label: 'Dashboard', to: '/app' },
     ],
   },
   {
     title: 'Company',
-    links: [
-      { label: 'About', href: '#' },
-      { label: 'Blog', href: '#' },
-      { label: 'Careers', href: '#' },
-      { label: 'Contact', href: '#' },
-    ],
+    links: [{ label: 'About' }, { label: 'Blog' }, { label: 'Careers' }, { label: 'Contact' }],
   },
   {
     title: 'Resources',
-    links: [
-      { label: 'Documentation', href: '#' },
-      { label: 'API Reference', href: '#' },
-      { label: 'Status', href: '#' },
-      { label: 'Changelog', href: '#' },
-    ],
+    links: [{ label: 'Documentation' }, { label: 'API reference' }, { label: 'Status' }, { label: 'Changelog' }],
   },
   {
     title: 'Legal',
-    links: [
-      { label: 'Privacy', href: '#' },
-      { label: 'Terms', href: '#' },
-      { label: 'Security', href: '#' },
-    ],
+    links: [{ label: 'Privacy' }, { label: 'Terms' }, { label: 'Security' }],
   },
 ];
 
+type L = { label: string; href?: string; to?: string };
+
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-900/[0.06] bg-white">
-      <div className="max-w-content mx-auto px-6 py-16">
-        <div className="grid grid-cols-2 lg:grid-cols-6 gap-8">
-          {/* Brand */}
-          <div className="col-span-2">
-            <div className="flex items-center gap-2.5">
-              <div className="w-7 h-7 rounded-lg bg-ink-900 flex items-center justify-center">
-                <Zap className="w-4 h-4 text-white" />
-              </div>
-              <span className="font-semibold text-ink-900 tracking-tight">LeadPilot</span>
-            </div>
-            <p className="mt-4 text-sm text-slate-500 max-w-xs leading-relaxed">
-              The AI Revenue OS — capture, qualify, convert, and manage customers, from first
-              form fill to closed deal and beyond.
+    <footer className="bg-coal text-paper border-t border-paper/10 overflow-hidden">
+      <div className="mx-auto max-w-[1360px] px-5 sm:px-8 pt-16">
+        <div className="grid grid-cols-2 md:grid-cols-12 gap-y-10 gap-x-6">
+          <div className="col-span-2 md:col-span-4">
+            <p className="text-[15px] text-paper/60 max-w-[30ch] leading-relaxed">
+              The AI Revenue OS. Capture, qualify, close and grow on autopilot.
             </p>
-
-            {/* Status pill */}
-            <div className="mt-5 inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 ring-1 ring-emerald-600/10">
-              <span className="relative flex h-1.5 w-1.5">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-emerald-500" />
-              </span>
-              <span className="text-xs font-medium text-emerald-700">All systems operational</span>
-            </div>
-
-            {/* Socials */}
-            <div className="mt-5 flex items-center gap-2">
-              {[Github, Twitter, Linkedin].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-8 h-8 rounded-lg ring-1 ring-slate-900/[0.08] flex items-center justify-center text-slate-400 hover:text-ink-900 hover:ring-slate-900/[0.2] hover:-translate-y-0.5 transition-all"
-                >
-                  <Icon className="w-4 h-4" />
-                </a>
-              ))}
+            <div className="mt-6 inline-flex items-center gap-2 lp-label text-paper/60">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400" />
+              All systems operational
             </div>
           </div>
-
-          {/* Link columns */}
-          {COLUMNS.map((col) => (
-            <div key={col.title}>
-              <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
-                {col.title}
-              </h4>
-              <ul className="mt-4 space-y-2.5">
-                {col.links.map((l) =>
-                  l.href.startsWith('/') ? (
-                    <li key={l.label}>
-                      <Link to={l.href} className="text-sm text-slate-500 hover:text-brand-600 transition-colors">
+          {COLS.map((c) => (
+            <div key={c.title} className="md:col-span-2">
+              <div className="lp-label text-paper/60">{c.title}</div>
+              <ul className="mt-5 space-y-3">
+                {(c.links as L[]).map((l) => (
+                  <li key={l.label}>
+                    {l.to ? (
+                      <Link to={l.to} className="text-[14px] text-paper/75 hover:text-signal transition-colors">
                         {l.label}
                       </Link>
-                    </li>
-                  ) : (
-                    <li key={l.label}>
-                      <a href={l.href} className="text-sm text-slate-500 hover:text-brand-600 transition-colors">
+                    ) : (
+                      <a href={l.href ?? '#'} className="text-[14px] text-paper/75 hover:text-signal transition-colors">
                         {l.label}
                       </a>
-                    </li>
-                  )
-                )}
+                    )}
+                  </li>
+                ))}
               </ul>
             </div>
           ))}
         </div>
 
-        <div className="mt-14 pt-8 border-t border-slate-900/[0.06] flex flex-col sm:flex-row items-center justify-between gap-4">
-          <p className="text-sm text-slate-400">
-            © {new Date().getFullYear()} LeadPilot. All rights reserved.
-          </p>
-          <p className="text-sm text-slate-400">
-            Built with React, Express, Prisma & n8n.
-          </p>
+        <div className="mt-16 flex flex-col sm:flex-row justify-between gap-3 border-t border-paper/10 pt-5 lp-label text-paper/60">
+          <span>© {new Date().getFullYear()} LeadPilot</span>
+          <span>Designed for teams who answer fast</span>
         </div>
+      </div>
+
+      {/* Studio-style oversized wordmark in signal, bleeding off the bottom edge */}
+      <div
+        aria-hidden
+        className="select-none mt-10 -mb-[0.2em] text-center leading-[0.8] tracking-[-0.04em] font-semibold [font-stretch:75%] text-[30vw] text-signal"
+      >
+        LeadPilot
       </div>
     </footer>
   );
